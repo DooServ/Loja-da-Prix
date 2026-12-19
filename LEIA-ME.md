@@ -29,6 +29,9 @@ no computador.
 - **Adicionar álbum**: buscar por artista + álbum, definir o valor do vinil, e
   a loja baixa sozinha capa da frente, capa do verso, descrição, faixas e
   prévias. Também dá para cadastrar manualmente e ajustar o preço de cada disco.
+- **Excluir disco**: botão de lixeira no canto de cada disco da grade e botão
+  **“Excluir disco do catálogo”** na página do disco (área da dona da loja),
+  sempre com confirmação antes de apagar. O disco sai da vitrine e do pedido.
 - **Carrinho**: quantidades, total e fechamento de pedido com código de
   confirmação, salvo no aparelho de quem visita.
 
