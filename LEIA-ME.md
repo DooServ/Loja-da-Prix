@@ -66,8 +66,11 @@ Fontes públicas usadas:
 
 ## Banco de dados (para valer para todos os visitantes)
 
-A página já vem pronta para ligar num banco gratuito do **Supabase**.
-Enquanto ele não for conectado, a loja funciona neste navegador:
+O banco gratuito do **Supabase** já está **conectado** nesta página
+(URL do projeto e chave publicável gravadas na configuração pública; a
+chave secreta nunca vai para a página). Falta a administradora entrar uma
+vez no menu secreto para publicar catálogo/estoque/configurações no banco.
+Enquanto isso não acontece, a loja funciona neste navegador:
 catálogo, estoque, configurações e pedidos ficam salvos no aparelho de
 quem usa, e a senha do menu secreto é conferida por resumo (hash), nunca
 guardada em texto puro no código.
