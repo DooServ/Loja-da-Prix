@@ -160,7 +160,7 @@ textarea{width:100%;min-height:96px;resize:vertical}
 .result .grow{flex:1;min-width:170px}
 .result .grow strong{display:block}
 .result .grow span{color:var(--muted);font-size:14px}
-.log{background:#000;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.7;color:#e8dfc8;white-space:pre-wrap;min-height:52px}
+.log{background:#000;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.7;color:#e8dfc8;white-space:pre-wrap;min-height:52px;max-width:100%;overflow-wrap:anywhere;word-break:break-word}
 .log:empty{display:none}
 
 /* cart drawer */
@@ -243,7 +243,10 @@ textarea{width:100%;min-height:96px;resize:vertical}
 .order-card .meta{color:var(--muted);font-size:14px}
 .order-card select{margin-top:10px}
 .order-card pre{white-space:pre-wrap;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:14px}
-.db-status{white-space:pre-wrap}
+.db-status{white-space:pre-wrap;max-width:100%;overflow-wrap:anywhere;word-break:break-word}
+.panel{max-width:100%;overflow-wrap:anywhere}
+.settings-grid .field{min-width:0}
+.settings-grid .field input{max-width:100%}
 .admin-bar{background:var(--mustard);color:#141005}
 .admin-bar-in{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 0;font-weight:700;font-size:14px}
 .admin-bar .btn{margin-left:auto;background:#141005;color:var(--mustard2);border-color:#141005}
