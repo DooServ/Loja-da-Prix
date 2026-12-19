@@ -243,7 +243,6 @@ textarea{width:100%;min-height:96px;resize:vertical}
 .order-card .meta{color:var(--muted);font-size:14px}
 .order-card select{margin-top:10px}
 .order-card pre{white-space:pre-wrap;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:14px}
-.db-status{white-space:pre-wrap;max-width:100%;overflow-wrap:anywhere;word-break:break-word}
 .panel{max-width:100%;overflow-wrap:anywhere}
 .settings-grid .field{min-width:0}
 .settings-grid .field input{max-width:100%}
@@ -449,19 +448,6 @@ footer a:hover{text-decoration:underline}
             <p>Links genéricos de pagamento podem pedir que o comprador digite o valor. A loja mostra o total do pedido antes de direcionar para o pagamento.</p>
           </div>
         </div>
-        <div class="panel" style="margin-top:16px">
-          <h3>Banco de dados da loja (Supabase)</h3>
-          <p>Com o banco conectado, catálogo, preços, estoque, configurações e pedidos valem para todos os visitantes, e a senha de administradora é conferida no servidor. Sem conectar, a loja continua funcionando neste navegador.</p>
-          <div class="settings-grid">
-            <div class="field"><label for="db-url">URL do projeto Supabase</label><input id="db-url" type="url" inputmode="url" placeholder="https://SEU-PROJETO.supabase.co"></div>
-            <div class="field"><label for="db-email">E-mail da administradora no Supabase</label><input id="db-email" type="email" autocomplete="email" placeholder="e-mail criado em Authentication"></div>
-            <div class="field"><label for="db-anon">Chave pública (anon public)</label><input id="db-anon" autocomplete="off" placeholder="Cole só a chave anon/public — nunca a service_role"></div>
-          </div>
-          <div class="inline-form">
-            <button class="btn" type="button" id="db-copy">Copiar dados do banco para publicar</button>
-          </div>
-          <div class="log db-status" id="db-status" aria-live="polite" style="margin-top:14px"></div>
-        </div>
         <div class="form-error" id="settings-error" role="alert"></div>
         <div class="inline-form">
           <button class="btn primary" type="submit">Salvar configuração</button>
@@ -593,16 +579,12 @@ function copyText(text){
    compartilhados e a senha é conferida no servidor (Supabase Auth).
    A chave anon/public é pública por desenho; nunca usar service_role aqui. */
 var DB_PUBLIC_CONFIG={url:"https://mbmzaeeicifviomwkutw.supabase.co",anonKey:"sb_publishable_6vahPH4i-ICUyhwO4XHmVw_C3uTW4rM",adminEmail:"dias.priscilamaiara@gmail.com"};
-var DB_CONFIG_KEY="loja-da-prix-db-v1";
 var CATALOG_KEY="loja-da-prix-catalog-v2";
 var ORDERS_KEY="loja-da-prix-orders-v1";
 var adminToken=null;
 var remoteSyncTimer=null;
 function loadDbConfig(){
   var out={url:DB_PUBLIC_CONFIG.url,anonKey:DB_PUBLIC_CONFIG.anonKey,adminEmail:DB_PUBLIC_CONFIG.adminEmail};
-  try{var saved=JSON.parse(localStorage.getItem(DB_CONFIG_KEY)||"null");
-    if(saved)Object.keys(out).forEach(function(k){if(saved[k])out[k]=saved[k]});
-  }catch(e){}
   out.url=String(out.url||"").replace(/\/+$/,"");
   return out;
 }
@@ -821,18 +803,6 @@ function renderOrders(){
       renderOrders();
     });
   });
-}
-function dbStatusText(){
-  if(!dbConfigured())return "Banco de dados: não conectado. A loja funciona neste navegador.";
-  return "Banco de dados: configurado ("+dbConfig.url+").\n"
-    +(adminToken?"Administradora conectada ao servidor: catálogo e pedidos sincronizam.":"Entre no modo administradora para sincronizar e ver os pedidos do servidor.");
-}
-function renderDbForm(){
-  if(!$("#db-url"))return;
-  $("#db-url").value=dbConfig.url||"";
-  $("#db-anon").value=dbConfig.anonKey||"";
-  $("#db-email").value=dbConfig.adminEmail||"";
-  $("#db-status").textContent=dbStatusText();
 }
 
 
@@ -1413,7 +1383,6 @@ function settingsStatusText(){
   return "Configuração atual neste navegador:\n"
     +"• WhatsApp: "+(whatsapp?"configurado":"não configurado")+"\n"
     +"• Frete: "+(storeSettings.freightScCents!=null||storeSettings.freightNearCents!=null||storeSettings.freightFarCents!=null?"calculado pelo CEP":(storeSettings.freightCents==null?"a combinar":money(storeSettings.freightCents)))+"\n"
-    +"• Banco de dados: "+(dbConfigured()?"configurado":"não conectado")+"\n"
     +"• Pagamento: "+(methods.length?methods.map(function(m){return m.label}).join(", "):"nenhum link/Pix configurado");
 }
 function renderSettingsForm(){
@@ -1430,7 +1399,6 @@ function renderSettingsForm(){
   $("#set-freight-far").value=storeSettings.freightFarCents==null?"":(storeSettings.freightFarCents/100).toFixed(2).replace(".",",");
   $("#set-freight-extra").value=storeSettings.freightExtraCents==null?"":(storeSettings.freightExtraCents/100).toFixed(2).replace(".",",");
   $("#set-freight-days").value=storeSettings.freightDays||"";
-  renderDbForm();
   $("#settings-status").textContent=settingsStatusText();
   $("#settings-error").classList.remove("on");
   $("#settings-error").innerHTML="";
@@ -1452,7 +1420,6 @@ $("#settings-form").addEventListener("submit",function(e){
     freightExtraCents:parseMoneyAllowZero($("#set-freight-extra").value),
     freightDays:$("#set-freight-days").value.trim()
   };
-  var nextDb={url:$("#db-url").value.trim().replace(/\/+$/,""),anonKey:$("#db-anon").value.trim(),adminEmail:$("#db-email").value.trim()};
   var errors=[];
   if(next.whatsapp&&!normalizeWhatsApp(next.whatsapp))errors.push("WhatsApp inválido: informe DDD + número.");
   if(next.freightCents===undefined)errors.push("Frete inválido: use um valor como 29,90 ou deixe vazio.");
@@ -1460,9 +1427,6 @@ $("#settings-form").addEventListener("submit",function(e){
     if(item[1]===undefined)errors.push("Frete "+item[0]+" inválido: use um valor como 29,90 ou deixe vazio.");
   });
   if(next.originCep&&digitsOnly(next.originCep).length!==8)errors.push("CEP de origem inválido: informe 8 dígitos.");
-  if(nextDb.url&&!validHttpUrl(nextDb.url))errors.push("URL do Supabase inválida.");
-  if((nextDb.url&&!nextDb.anonKey)||(!nextDb.url&&nextDb.anonKey))errors.push("Para conectar o banco, preencha URL e chave pública juntos.");
-  if(nextDb.anonKey&&/service_role/i.test(nextDb.anonKey))errors.push("Não cole a chave service_role. Use só a chave anon/public.");
   [["PagSeguro",next.pagseguro],["PicPay",next.picpay],["Mercado Pago",next.mercadopago]].forEach(function(item){
     if(item[1]&&!validHttpUrl(item[1]))errors.push("Link do "+item[0]+" inválido: cole o endereço completo começando com https://.");
   });
@@ -1472,8 +1436,6 @@ $("#settings-form").addEventListener("submit",function(e){
     box.classList.add("on");return;
   }
   storeSettings=next;
-  dbConfig=nextDb;
-  try{localStorage.setItem(DB_CONFIG_KEY,JSON.stringify(dbConfig))}catch(e){}
   var saved=persistStoreSettings();
   persistState();
   if(dbConfigured()&&!adminToken)loadRemoteState().catch(function(){});
@@ -1492,14 +1454,6 @@ $("#settings-clear").addEventListener("click",function(){
   storeSettings={whatsapp:"",freightCents:null,pagseguro:"",picpay:"",mercadopago:"",pix:"",originCep:"",freightScCents:null,freightNearCents:null,freightFarCents:null,freightExtraCents:null,freightDays:""};
   try{localStorage.removeItem(SETTINGS_KEY)}catch(e){}
   renderSettingsForm();toast("Configuração local apagada");
-});
-
-$("#db-copy").addEventListener("click",function(){
-  if(!isAdmin)return;
-  var cfg={url:$("#db-url").value.trim(),anonKey:$("#db-anon").value.trim(),adminEmail:$("#db-email").value.trim()};
-  copyText("Banco de dados Loja da Prix para publicar\n"+JSON.stringify(cfg,null,2))
-    .then(function(){toast("Dados do banco copiados para publicar")})
-    .catch(function(){toast("Não consegui copiar os dados do banco")});
 });
 
 /* ---------- fontes externas: capa verso + descrição ---------- */

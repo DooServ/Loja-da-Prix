@@ -83,9 +83,8 @@ Para conectar (uma vez só, pela dona da conta):
    mesma senha do menu secreto.
 4. **Project Settings → API**: copiar **Project URL** e a chave
    **anon/public** (nunca a `service_role`) e enviar, junto com o e-mail,
-   para quem publica a página — ou colar no painel **Banco de dados da
-   loja**, em Pagamentos e envio, e usar “Copiar dados do banco para
-   publicar”.
+   para quem publica a página gravar na configuração. A administradora
+   não vê nem edita esses dados na loja.
 5. Depois de publicado, a administradora entra uma vez no menu secreto
    para publicar catálogo/estoque/configurações no banco. A partir daí,
    mudanças valem para todos, pedidos chegam na aba Pedidos de qualquer
