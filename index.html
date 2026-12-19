@@ -144,24 +144,11 @@ pre{background:#000;border:1px solid var(--line);border-radius:12px;padding:16px
 .track-play{width:44px;height:44px;border-radius:50%;border:1px solid var(--mustard-dark);background:none;color:var(--mustard2);font-size:16px;flex:none}
 .track-play:hover{background:var(--mustard);color:#141005}
 .track-play:disabled{opacity:.35;cursor:default}
-.owner-box{border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-top:22px;background:var(--bg2)}
-.owner-box h3{margin:0 0 6px;font-size:16px}
-.owner-box p{color:var(--muted);font-size:14px;line-height:1.55}
 .inline-form{display:flex;gap:9px;flex-wrap:wrap;align-items:end}
 .field{display:flex;flex-direction:column;gap:6px}
 .field label{font-size:13px;font-weight:700;color:var(--muted)}
 .field input,.field textarea{min-width:0}
 textarea{width:100%;min-height:96px;resize:vertical}
-
-/* add album */
-.add-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
-.result{display:flex;gap:14px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;flex-wrap:wrap}
-.result img{width:64px;height:64px;border-radius:9px;object-fit:cover;background:#000}
-.result .grow{flex:1;min-width:170px}
-.result .grow strong{display:block}
-.result .grow span{color:var(--muted);font-size:14px}
-.log{background:#000;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.7;color:#e8dfc8;white-space:pre-wrap;min-height:52px;max-width:100%;overflow-wrap:anywhere;word-break:break-word}
-.log:empty{display:none}
 
 /* cart drawer */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:60;display:none}
@@ -212,10 +199,7 @@ textarea{width:100%;min-height:96px;resize:vertical}
 .order-actions{display:grid;gap:10px;margin-top:14px}
 .order-actions .btn{width:100%}
 .pix-code{width:100%;min-height:82px;margin-top:10px}
-.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
-.settings-grid .field{margin-bottom:14px}
-.settings-grid .field input,.settings-grid .field textarea{width:100%}
-@media (max-width:640px){.form-grid,.settings-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}}
+@media (max-width:640px){.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}}
 
 /* player */
 .player{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(17,17,16,.97);border-top:1px solid var(--mustard-dark);
@@ -238,27 +222,6 @@ textarea{width:100%;min-height:96px;resize:vertical}
 .card.sold-out .cover img{filter:grayscale(.75);opacity:.62}
 .sold-badge{position:absolute;left:10px;bottom:10px;background:#141005;color:var(--mustard2);border:1px solid var(--mustard-dark);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;letter-spacing:.04em}
 .cover{position:relative}
-.order-card{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:16px;margin:0 0 14px;line-height:1.55}
-.order-card h3{margin:0 0 4px}
-.order-card .meta{color:var(--muted);font-size:14px}
-.order-card select{margin-top:10px}
-.order-card pre{white-space:pre-wrap;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:14px}
-.panel{max-width:100%;overflow-wrap:anywhere}
-.settings-grid .field{min-width:0}
-.settings-grid .field input{max-width:100%}
-.admin-bar{background:var(--mustard);color:#141005}
-.admin-bar-in{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 0;font-weight:700;font-size:14px}
-.admin-bar .btn{margin-left:auto;background:#141005;color:var(--mustard2);border-color:#141005}
-.admin-scrim{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:80;display:none;align-items:center;justify-content:center;padding:18px}
-.admin-scrim.on{display:flex}
-.admin-modal{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:24px;width:min(380px,100%)}
-.admin-modal h2{margin:0 0 6px;font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:32px;letter-spacing:.04em}
-.admin-modal p{color:var(--muted);line-height:1.55;margin:0 0 16px}
-.admin-modal .field{margin-bottom:12px}
-.admin-modal .field input{width:100%}
-.admin-error{color:var(--bad);font-weight:700;min-height:1.4em;margin:0 0 10px}
-.admin-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
-.logo .name{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
 .toast{position:fixed;left:50%;bottom:calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   transform:translate(-50%,16px);background:var(--mustard);color:#141005;font-weight:700;border-radius:999px;
   padding:12px 22px;z-index:70;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}
@@ -276,7 +239,6 @@ footer a:hover{text-decoration:underline}
   .hero p{font-size:14px}
   .hero-actions .btn{padding:9px 14px;font-size:14px}
   .detail{grid-template-columns:1fr}
-  .add-grid{grid-template-columns:1fr}
   .grid{grid-template-columns:repeat(2,1fr);gap:12px}
   .card .body{padding:11px 12px 13px}
   .card h3{font-size:16px}
@@ -298,20 +260,10 @@ footer a:hover{text-decoration:underline}
     </button>
     <nav aria-label="Navegação da loja">
       <button data-nav="home" class="active">Catálogo</button>
-      <button data-nav="add" class="admin-only" hidden>Adicionar álbum</button>
-      <button data-nav="settings" class="admin-only" hidden>Pagamentos e envio</button>
-      <button data-nav="orders" class="admin-only" hidden>Pedidos</button>
       <button id="open-cart" class="cart-btn">Carrinho<span class="cart-count" id="cart-count">0</span></button>
     </nav>
   </div>
 </header>
-<div class="admin-bar" id="admin-bar" hidden>
-  <div class="wrap admin-bar-in">
-    <span>Modo administradora ativo — catálogo, valores, pagamentos e envio liberados.</span>
-    <button class="btn small" type="button" id="admin-exit">Sair do modo administradora</button>
-  </div>
-</div>
-
 <main class="wrap">
 
   <!-- ===== CATÁLOGO ===== -->
@@ -358,108 +310,6 @@ footer a:hover{text-decoration:underline}
     <div class="detail" id="detail"></div>
   </div>
 
-  <!-- ===== ADICIONAR ÁLBUM ===== -->
-  <div class="view" id="view-add">
-    <section class="block">
-      <h2 class="title">Adicionar <em>álbum</em></h2>
-      <p class="lead">Busque o disco, defina o valor do vinil e a loja baixa automaticamente a capa da frente, a capa do verso, a descrição do álbum, as faixas e as prévias de 30 segundos. Quando uma fonte não tem o verso ou a descrição daquele álbum, a loja avisa em vez de colocar material de outro disco.</p>
-      <div class="add-grid">
-        <div class="panel">
-          <h3>Buscar na Apple Music</h3>
-          <form id="add-search-form" class="inline-form">
-            <div class="field" style="flex:1;min-width:200px">
-              <label for="add-term">Artista e álbum</label>
-              <input id="add-term" placeholder="Ex.: Legião Urbana Dois" autocomplete="off">
-            </div>
-            <button class="btn primary" type="submit" id="add-search-btn">Buscar</button>
-          </form>
-          <div id="add-results" style="margin-top:16px"></div>
-          <div class="log" id="add-log" aria-live="polite"></div>
-        </div>
-        <div>
-          <div class="panel">
-            <h3>Cadastro manual</h3>
-            <p>Para um álbum que não está na Apple Music. A capa frente/verso e a descrição são buscadas do mesmo jeito; sem faixas, não há prévias.</p>
-            <form id="manual-form">
-              <div class="field" style="margin-bottom:12px"><label for="m-artist">Artista *</label><input id="m-artist" required></div>
-              <div class="field" style="margin-bottom:12px"><label for="m-title">Álbum *</label><input id="m-title" required></div>
-              <div class="inline-form" style="margin-bottom:12px">
-                <div class="field" style="flex:1"><label for="m-price">Valor do vinil (R$) *</label><input id="m-price" inputmode="decimal" placeholder="149,90" required></div>
-                <div class="field" style="flex:1"><label for="m-year">Ano</label><input id="m-year" inputmode="numeric" placeholder="1974"></div>
-                <div class="field" style="flex:1"><label for="m-genre">Gênero</label><input id="m-genre" placeholder="MPB"></div>
-                <div class="field" style="flex:1"><label for="m-stock">Estoque</label><input id="m-stock" inputmode="numeric" value="1"></div>
-              </div>
-              <div class="field" style="margin-bottom:14px"><label for="m-desc">Descrição (opcional — em branco, busca automática)</label><textarea id="m-desc"></textarea></div>
-              <button class="btn primary" type="submit" id="manual-btn">Adicionar ao catálogo</button>
-            </form>
-          </div>
-          <div class="panel">
-            <h3>Guardar o catálogo</h3>
-            <p>O catálogo fica salvo neste navegador e, quando o banco de dados estiver conectado, vale para todos os visitantes. Baixar/importar continua disponível como cópia de segurança.</p>
-            <div class="inline-form">
-              <button class="btn" id="export-btn">Baixar catálogo (JSON)</button>
-              <label class="btn" for="import-file" style="cursor:pointer">Importar catálogo</label>
-              <input id="import-file" type="file" accept="application/json" hidden>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
-
-
-  <!-- ===== PEDIDOS (ADMINISTRADORA) ===== -->
-  <div class="view" id="view-orders">
-    <section class="block">
-      <h2 class="title">Pedidos <em>recebidos</em></h2>
-      <p class="lead">Pedidos fechados nesta loja, do mais novo para o mais antigo. Mude o andamento para pago ou enviado quando concluir cada etapa.</p>
-      <div id="orders-list"></div>
-    </section>
-  </div>
-
-  <!-- ===== PAGAMENTOS E ENVIO (ADMINISTRADORA) ===== -->
-  <div class="view" id="view-settings">
-    <section class="block">
-      <h2 class="title">Pagamentos <em>e envio</em></h2>
-      <p class="lead">Cole aqui os links de pagamento da conta da dona da loja e o WhatsApp que recebe os pedidos. Nenhum link vem preenchido de fábrica: o dinheiro só vai para a conta certa depois que estes campos forem configurados com os dados reais dela.</p>
-      <div class="notice"><strong>Importante:</strong> ao salvar, a configuração fica guardada <strong>neste navegador</strong> e já vale para testar a compra aqui. Com o banco de dados conectado e a administradora conectada, ela passa a valer para todos os visitantes. Sem o banco, use <strong>“Copiar configuração para publicar”</strong> e envie o texto para quem publica a página.</div>
-      <form id="settings-form">
-        <div class="settings-grid">
-          <div class="panel">
-            <h3>Receber pedidos e frete</h3>
-            <div class="field"><label for="set-whatsapp">WhatsApp da loja (com DDD)</label><input id="set-whatsapp" inputmode="tel" autocomplete="tel" placeholder="Ex.: 47 99999-9999"></div>
-            <div class="field"><label for="set-freight">Frete fixo de reserva (R$) — deixe vazio para “a combinar”</label><input id="set-freight" inputmode="decimal" placeholder="Ex.: 29,90 · 0,00 para frete grátis"></div>
-            <h3 style="margin-top:22px">Frete calculado pelo CEP</h3>
-            <p>Preencha a tabela para a loja calcular pelo CEP do comprador. Se a tabela estiver vazia, vale o frete fixo de reserva ou “a combinar”.</p>
-            <div class="field"><label for="set-origin-cep">CEP de origem (de onde sai o envio)</label><input id="set-origin-cep" inputmode="numeric" placeholder="Ex.: 88385-000"></div>
-            <div class="field"><label for="set-freight-sc">Frete para SC (R$)</label><input id="set-freight-sc" inputmode="decimal" placeholder="Ex.: 19,90"></div>
-            <div class="field"><label for="set-freight-near">Frete Sul, Sudeste e Centro-Oeste (R$)</label><input id="set-freight-near" inputmode="decimal" placeholder="Ex.: 29,90"></div>
-            <div class="field"><label for="set-freight-far">Frete Norte e Nordeste (R$)</label><input id="set-freight-far" inputmode="decimal" placeholder="Ex.: 44,90"></div>
-            <div class="field"><label for="set-freight-extra">Adicional por disco extra (R$)</label><input id="set-freight-extra" inputmode="decimal" placeholder="Ex.: 5,00"></div>
-            <div class="field"><label for="set-freight-days">Prazo estimado (texto)</label><input id="set-freight-days" placeholder="Ex.: 3 a 8 dias úteis após a postagem"></div>
-            <p>O comprador preenche nome, CPF, contato e endereço completo no fechamento. O resumo completo pode ser enviado para este WhatsApp ou copiado.</p>
-          </div>
-          <div class="panel">
-            <h3>Links de pagamento</h3>
-            <div class="field"><label for="set-pagseguro">Link PagSeguro</label><input id="set-pagseguro" type="url" inputmode="url" placeholder="Cole o link de pagamento da sua conta"></div>
-            <div class="field"><label for="set-picpay">Link PicPay</label><input id="set-picpay" type="url" inputmode="url" placeholder="Cole o link de pagamento da sua conta"></div>
-            <div class="field"><label for="set-mercadopago">Link Mercado Pago</label><input id="set-mercadopago" type="url" inputmode="url" placeholder="Cole o link de pagamento da sua conta"></div>
-            <div class="field"><label for="set-pix">Pix copia e cola ou chave Pix</label><textarea id="set-pix" placeholder="Cole o código Pix copia e cola ou a chave Pix da loja"></textarea></div>
-            <p>Links genéricos de pagamento podem pedir que o comprador digite o valor. A loja mostra o total do pedido antes de direcionar para o pagamento.</p>
-          </div>
-        </div>
-        <div class="form-error" id="settings-error" role="alert"></div>
-        <div class="inline-form">
-          <button class="btn primary" type="submit">Salvar configuração</button>
-          <button class="btn" type="button" id="settings-copy">Copiar configuração para publicar</button>
-          <button class="btn ghost" type="button" id="settings-clear" style="color:var(--bad)">Apagar configuração deste navegador</button>
-        </div>
-        <div class="log" id="settings-status" aria-live="polite" style="margin-top:16px"></div>
-      </form>
-    </section>
-  </div>
-
-
   <footer>
     <h2>Contato</h2>
     <p><a href="https://wa.me/554796029870" target="_blank" rel="noopener">+55 47 9602-9870</a></p>
@@ -490,23 +340,6 @@ footer a:hover{text-decoration:underline}
   </div>
 </div>
 <audio id="audio" preload="none"></audio>
-<div class="admin-scrim" id="admin-scrim">
-  <div class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-title">
-    <h2 id="admin-title">Administração</h2>
-    <p>Digite a senha de administradora para adicionar e excluir discos e editar valores.</p>
-    <form id="admin-form">
-      <div class="field">
-        <label for="admin-password">Senha</label>
-        <input id="admin-password" type="password" autocomplete="current-password">
-      </div>
-      <p class="admin-error" id="admin-error" role="alert"></p>
-      <div class="admin-actions">
-        <button class="btn ghost" type="button" id="admin-cancel">Cancelar</button>
-        <button class="btn primary" type="submit">Entrar</button>
-      </div>
-    </form>
-  </div>
-</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -516,13 +349,8 @@ var albums = CATALOG.slice();
 var cart = {}; /* id -> qtd */
 var genreFilter = "Todos";
 var currentDetailId = null;
-/* Senha de administradora: guardada so como resumo (hash), nunca em texto puro. Com o banco conectado, a conferencia e feita no servidor (Supabase Auth). */
-var ADMIN_PASSWORD_SALT="loja-da-prix-v1";
-var ADMIN_PASSWORD_HASH="bb685b7e5ca3a7123d8b2c19f994df26c725e00904a43d1283e6578cb54eeb12";
-var isAdmin = false;
 var coverSide = "front";
-/* Configuração pública da loja. Fica vazia até a dona informar os dados reais;
-   a administradora também pode salvar uma configuração local no navegador. */
+/* Configuração pública da loja, sincronizada pelo painel da administradora. */
 var STORE_SETTINGS={whatsapp:"",freightCents:null,pagseguro:"",picpay:"",mercadopago:"",pix:"",originCep:"",freightScCents:null,freightNearCents:null,freightFarCents:null,freightExtraCents:null,freightDays:""};
 var SETTINGS_KEY="loja-da-prix-settings-v1";
 var storeSettings=loadStoreSettings();
@@ -574,17 +402,15 @@ function copyText(text){
 }
 
 /* ---------- banco de dados (Supabase), estoque, pedidos e frete por CEP ----------
-   Sem banco conectado, tudo funciona neste navegador (localStorage).
-   Com banco conectado, catálogo/preços/estoque/configurações/pedidos são
-   compartilhados e a senha é conferida no servidor (Supabase Auth).
+   A vitrine lê catálogo/preços/estoque/configurações do banco e registra
+   pedidos pela função pública protegida. A administração fica em /admin,
+   com login conferido no servidor (Supabase Auth).
    A chave anon/public é pública por desenho; nunca usar service_role aqui. */
-var DB_PUBLIC_CONFIG={url:"https://mbmzaeeicifviomwkutw.supabase.co",anonKey:"sb_publishable_6vahPH4i-ICUyhwO4XHmVw_C3uTW4rM",adminEmail:"dias.priscilamaiara@gmail.com"};
+var DB_PUBLIC_CONFIG={url:"https://mbmzaeeicifviomwkutw.supabase.co",anonKey:"sb_publishable_6vahPH4i-ICUyhwO4XHmVw_C3uTW4rM"};
 var CATALOG_KEY="loja-da-prix-catalog-v2";
 var ORDERS_KEY="loja-da-prix-orders-v1";
-var adminToken=null;
-var remoteSyncTimer=null;
 function loadDbConfig(){
-  var out={url:DB_PUBLIC_CONFIG.url,anonKey:DB_PUBLIC_CONFIG.anonKey,adminEmail:DB_PUBLIC_CONFIG.adminEmail};
+  var out={url:DB_PUBLIC_CONFIG.url,anonKey:DB_PUBLIC_CONFIG.anonKey};
   out.url=String(out.url||"").replace(/\/+$/,"");
   return out;
 }
@@ -617,20 +443,13 @@ function persistCatalog(){try{localStorage.setItem(CATALOG_KEY,JSON.stringify(al
 function persistOrders(){try{localStorage.setItem(ORDERS_KEY,JSON.stringify(orders))}catch(e){}}
 function persistState(){
   persistCatalog();persistStoreSettings();
-  if(dbConfigured()&&adminToken){
-    clearTimeout(remoteSyncTimer);
-    remoteSyncTimer=setTimeout(function(){saveRemoteState().catch(function(){})},400);
-  }
 }
-function dbHeaders(auth){
-  var h={"apikey":dbConfig.anonKey,"Content-Type":"application/json"};
-  h["Authorization"]="Bearer "+(auth&&adminToken?adminToken:dbConfig.anonKey);
-  return h;
+function dbHeaders(){
+  return {"apikey":dbConfig.anonKey,"Content-Type":"application/json","Authorization":"Bearer "+dbConfig.anonKey};
 }
 function dbFetch(path,options){
   options=options||{};
-  options.headers=Object.assign(dbHeaders(options.auth),options.headers||{});
-  delete options.auth;
+  options.headers=Object.assign(dbHeaders(),options.headers||{});
   return fetch(dbConfig.url+path,options).then(function(r){
     return r.text().then(function(text){
       var data=null;try{data=text?JSON.parse(text):null}catch(e){}
@@ -646,106 +465,14 @@ function loadRemoteState(){
       var data=rows[0].data;
       if(Array.isArray(data.catalog)&&data.catalog.length){albums=normalizeCatalog(data.catalog);persistCatalog()}
       if(data.settings){Object.keys(STORE_SETTINGS).forEach(function(k){if(data.settings[k]!==undefined)storeSettings[k]=data.settings[k]});persistStoreSettings()}
-      renderChips();renderGrid();if(currentDetailId)renderDetail();if(isAdmin)renderSettingsForm();
+      renderChips();renderGrid();if(currentDetailId)renderDetail();
       return true;
     }
     return false;
   });
 }
-function saveRemoteState(){
-  if(!dbConfigured()||!adminToken)return Promise.resolve(false);
-  return dbFetch("/rest/v1/loja_estado",{method:"POST",auth:true,
-    headers:{"Prefer":"resolution=merge-duplicates,return=minimal"},
-    body:JSON.stringify({id:"principal",data:{catalog:albums,settings:storeSettings},updated_at:new Date().toISOString()})
-  }).then(function(){return true});
-}
-function loadRemoteOrders(){
-  if(!dbConfigured()||!adminToken)return Promise.resolve(false);
-  return dbFetch("/rest/v1/pedidos?select=codigo,status,dados,created_at&order=created_at.desc",{auth:true})
-    .then(function(rows){
-      orders=(rows||[]).map(function(r){
-        var o=r.dados||{};o.code=r.codigo;o.status=r.status;o.createdAt=o.createdAt||r.created_at;return o;
-      });
-      persistOrders();renderOrders();return true;
-    });
-}
 function placeRemoteOrder(order){
   return dbFetch("/rest/v1/rpc/registrar_pedido",{method:"POST",body:JSON.stringify({p_pedido:order})});
-}
-function updateRemoteOrderStatus(order){
-  if(!dbConfigured()||!adminToken)return Promise.resolve(false);
-  return dbFetch("/rest/v1/pedidos?codigo=eq."+encodeURIComponent(order.code),{method:"PATCH",auth:true,
-    headers:{"Prefer":"return=minimal"},body:JSON.stringify({status:order.status})}).then(function(){return true});
-}
-function sha256Sync(ascii){
-  function rr(v,a){return (v>>>a)|(v<<(32-a))}
-  var maxWord=Math.pow(2,32),result="",words=[],bitLen=ascii.length*8;
-  var hash=sha256Sync.h=sha256Sync.h||[],k=sha256Sync.k=sha256Sync.k||[];
-  var primeCounter=k.length,isComposite={};
-  for(var candidate=2;primeCounter<64;candidate++){
-    if(!isComposite[candidate]){
-      for(var i=0;i<313;i+=candidate)isComposite[i]=candidate;
-      hash[primeCounter]=(Math.pow(candidate,.5)*maxWord)|0;
-      k[primeCounter++]=(Math.pow(candidate,1/3)*maxWord)|0;
-    }
-  }
-  ascii+="\x80";
-  while(ascii.length%64-56)ascii+="\x00";
-  for(var i=0;i<ascii.length;i++){
-    var j=ascii.charCodeAt(i);
-    if(j>>8)return "";
-    words[i>>2]|=j<<((3-i)%4)*8;
-  }
-  words[words.length]=(bitLen/maxWord)|0;
-  words[words.length]=bitLen;
-  for(var j=0;j<words.length;){
-    var w=words.slice(j,j+=16),oldHash=hash;
-    hash=hash.slice(0,8);
-    for(var i=0;i<64;i++){
-      var w15=w[i-15],w2=w[i-2],a=hash[0],e=hash[4];
-      var temp1=hash[7]
-        +(rr(e,6)^rr(e,11)^rr(e,25))
-        +((e&hash[5])^((~e)&hash[6]))
-        +k[i]
-        +(w[i]=(i<16)?w[i]:(w[i-16]
-          +(rr(w15,7)^rr(w15,18)^(w15>>>3))
-          +w[i-7]
-          +(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
-      var temp2=(rr(a,2)^rr(a,13)^rr(a,22))
-        +((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
-      hash=[(temp1+temp2)|0].concat(hash);
-      hash[4]=(hash[4]+temp1)|0;
-    }
-    for(var i=0;i<8;i++)hash[i]=(hash[i]+oldHash[i])|0;
-  }
-  for(var i=0;i<8;i++){
-    for(var j=3;j+1;j--){
-      var b=(hash[i]>>(j*8))&255;
-      result+=((b<16)?"0":"")+b.toString(16);
-    }
-  }
-  return result;
-}
-function sha256Hex(text){
-  if(!(window.crypto&&crypto.subtle))return Promise.resolve(sha256Sync(unescape(encodeURIComponent(text))));
-  return crypto.subtle.digest("SHA-256",new TextEncoder().encode(text)).then(function(buf){
-    return Array.prototype.map.call(new Uint8Array(buf),function(b){return ("0"+b.toString(16)).slice(-2)}).join("");
-  });
-}
-function verifyAdminPassword(password){
-  if(dbConfigured()&&dbConfig.adminEmail){
-    return fetch(dbConfig.url+"/auth/v1/token?grant_type=password",{method:"POST",
-      headers:{"apikey":dbConfig.anonKey,"Content-Type":"application/json"},
-      body:JSON.stringify({email:dbConfig.adminEmail,password:password})})
-      .then(function(r){return r.json().then(function(data){
-        if(!r.ok||!data.access_token)throw new Error("senha");
-        adminToken=data.access_token;return true;
-      })});
-  }
-  return sha256Hex(ADMIN_PASSWORD_SALT+password).then(function(hash){
-    if(hash!==ADMIN_PASSWORD_HASH)throw new Error("senha");
-    return true;
-  });
 }
 function freightRegion(cep,uf){
   uf=String(uf||"").toUpperCase();
@@ -773,39 +500,6 @@ function freightQuote(ids){
   if(storeSettings.freightCents!=null)return{cents:storeSettings.freightCents,label:"Frete fixo",days:storeSettings.freightDays||""};
   return{cents:null,label:cep.length===8?"A combinar (tabela de frete não configurada)":"Informe o CEP para calcular",days:""};
 }
-function renderOrders(){
-  var box=$("#orders-list");if(!box)return;
-  if(!orders.length){
-    box.innerHTML='<div class="empty"><strong>Nenhum pedido ainda</strong>Quando um comprador confirmar um pedido, ele aparece aqui.</div>';
-    return;
-  }
-  var labels={novo:"Novo",pago:"Pago",enviado:"Enviado",cancelado:"Cancelado"};
-  box.innerHTML=orders.map(function(o,i){
-    var when=o.createdAt?new Date(o.createdAt).toLocaleString("pt-BR"):"";
-    var items=(o.items||[]).map(function(it){return it.qty+"× "+it.title}).join(" · ");
-    return '<article class="order-card"><h3>Pedido '+esc(o.code)+' — '+esc(labels[o.status]||o.status)+'</h3>'
-      +'<p class="meta">'+esc(when)+' · '+esc(items)+'<br>Total: <strong>'+money(o.totalCents)+'</strong>'
-      +(o.freightCents==null?" + frete a combinar":"")+' · Pagamento: '+esc(o.paymentLabel||"")+'</p>'
-      +'<label>Andamento<br><select data-order-status="'+i+'">'
-      +["novo","pago","enviado","cancelado"].map(function(st){
-          return '<option value="'+st+'" '+(o.status===st?"selected":"")+'>'+labels[st]+'</option>';
-        }).join("")
-      +'</select></label>'
-      +(o.text?'<pre>'+esc(o.text)+'</pre>':"")
-      +'</article>';
-  }).join("");
-  box.querySelectorAll("[data-order-status]").forEach(function(sel){
-    sel.addEventListener("change",function(){
-      var order=orders[Number(sel.dataset.orderStatus)];
-      order.status=sel.value;persistOrders();
-      updateRemoteOrderStatus(order).then(function(){toast("Pedido "+order.code+": "+labels[order.status])})
-        .catch(function(){toast("Status salvo neste navegador; banco não respondeu")});
-      renderOrders();
-    });
-  });
-}
-
-
 function $(s){return document.querySelector(s)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function money(cents){if(cents==null)return "—";return (cents/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
@@ -817,78 +511,18 @@ function fmtDur(ms){if(!ms)return "";var s=Math.round(ms/1000);return Math.floor
 
 /* ---------- navegação ---------- */
 function show(view){
-  if((view==="add"||view==="settings"||view==="orders")&&!isAdmin)view="home";
-  ["home","detail","add","settings","orders"].forEach(function(v){
+  if(view!=="detail")view="home";
+  ["home","detail"].forEach(function(v){
     $("#view-"+v).classList.toggle("on",v===view);
   });
   document.querySelectorAll("nav button[data-nav]").forEach(function(b){
     b.classList.toggle("active",b.dataset.nav===view||(view==="detail"&&b.dataset.nav==="home"));
   });
-  if(view==="orders")renderOrders();
   window.scrollTo({top:0});
 }
 document.addEventListener("click",function(e){
   var nav=e.target.closest("[data-nav]");
   if(nav){show(nav.dataset.nav)}
-});
-
-/* ---------- menu secreto de administradora ----------
-   10 cliques/toques no nome "Loja da Prix" no topo abrem a senha.
-   Sem a senha, visitante não vê adicionar/excluir/editar valor.
-   Trava simples, sem servidor: impede o visitante comum de mexer no
-   catálogo; quem fuçar o código da página consegue contornar. */
-function setAdmin(on){
-  isAdmin=on;
-  document.querySelectorAll(".admin-only").forEach(function(el){el.hidden=!on});
-  $("#admin-bar").hidden=!on;
-  if(!on){adminToken=null;if($("#view-add").classList.contains("on")||$("#view-settings").classList.contains("on")||$("#view-orders").classList.contains("on"))show("home")}
-  if(on){renderSettingsForm();renderOrders();loadRemoteOrders().catch(function(){});saveRemoteState().catch(function(){})}
-  renderGrid();
-  if(currentDetailId)renderDetail();
-}
-function openAdminModal(){
-  $("#admin-error").textContent="";
-  $("#admin-password").value="";
-  $("#admin-scrim").classList.add("on");
-  setTimeout(function(){$("#admin-password").focus()},50);
-}
-function closeAdminModal(){
-  $("#admin-scrim").classList.remove("on");
-  $("#admin-password").value="";
-  $("#admin-error").textContent="";
-}
-var logoClicks=0,logoClickTimer=null;
-document.querySelector(".logo .name").addEventListener("click",function(){
-  if(isAdmin)return;
-  logoClicks++;
-  clearTimeout(logoClickTimer);
-  logoClickTimer=setTimeout(function(){logoClicks=0},5000);
-  if(logoClicks>=10){
-    logoClicks=0;
-    clearTimeout(logoClickTimer);
-    openAdminModal();
-  }
-});
-$("#admin-cancel").addEventListener("click",closeAdminModal);
-$("#admin-scrim").addEventListener("click",function(e){
-  if(e.target===this)closeAdminModal();
-});
-document.addEventListener("keydown",function(e){
-  if(e.key==="Escape"&&$("#admin-scrim").classList.contains("on"))closeAdminModal();
-});
-$("#admin-form").addEventListener("submit",function(e){
-  e.preventDefault();
-  var password=$("#admin-password").value;
-  verifyAdminPassword(password).then(function(){
-    closeAdminModal();setAdmin(true);toast("Modo administradora ativado");
-  }).catch(function(){
-    $("#admin-error").textContent=dbConfigured()?"Senha incorreta ou banco indisponível. Tente de novo.":"Senha incorreta. Tente de novo.";
-    $("#admin-password").value="";$("#admin-password").focus();
-  });
-});
-$("#admin-exit").addEventListener("click",function(){
-  setAdmin(false);
-  toast("Modo administradora encerrado");
 });
 
 /* ---------- catálogo ---------- */
@@ -930,7 +564,6 @@ function renderGrid(){
       :'<img src="icons/icon.svg" alt="" loading="lazy" decoding="async">'+esc(a.title)+'">';
     var soldOut=isSoldOut(a);
     return '<article class="card'+(soldOut?" sold-out":"")+'">'
-      +(isAdmin?'<button class="delete-btn" type="button" data-delete="'+esc(a.id)+'" aria-label="Excluir '+esc(a.title)+' do catálogo" title="Excluir disco do catálogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>':"")
       +'<button class="cover" data-open="'+esc(a.id)+'" aria-label="Ver '+esc(a.title)+'">'+cover+(soldOut?'<span class="sold-badge">Esgotado</span>':'<span class="play-badge" aria-hidden="true">▶</span>')+'</button>'
       +'<div class="body"><h3>'+esc(a.title)+'</h3><p class="artist">'+esc(a.artist)+'</p>'
       +'<p class="meta">'+esc([a.year,a.genre,a.tracks.length?a.tracks.length+" faixas com prévia":""].filter(Boolean).join(" · "))+'</p>'
@@ -941,19 +574,7 @@ function renderGrid(){
       +"</div></article>";
   }).join("");
 }
-function deleteAlbum(id){
-  if(!isAdmin)return;
-  var a=byId(id);if(!a)return;
-  if(!confirm("Excluir \u201c"+a.title+"\u201d, de "+a.artist+", do catálogo?\n\nO disco sai da vitrine e do pedido."))return;
-  if(typeof queueAlbum!=="undefined"&&queueAlbum&&queueAlbum.id===id)stopPlayer();
-  albums=albums.filter(function(x){return x.id!==id});
-  delete cart[id];updateCartCount();persistState();renderChips();renderGrid();
-  if(currentDetailId===id){currentDetailId=null;show("home")}
-  toast("\u201c"+a.title+"\u201d foi excluído do catálogo");
-}
 document.addEventListener("click",function(e){
-  var del=e.target.closest("[data-delete]");
-  if(del){deleteAlbum(del.dataset.delete);return}
   var open=e.target.closest("[data-open]");
   if(open){openDetail(open.dataset.open);return}
   var buy=e.target.closest("[data-buy]");
@@ -977,12 +598,12 @@ function renderDetail(){
       +'<button data-side="back" class="'+(coverSide==="back"?"active":"")+'">Verso</button></div>';
   }else{
     backHtml='<div class="no-back">O verso desta capa ainda não foi encontrado nas fontes (Cover Art Archive).'
-      +(isAdmin?' <button class="btn small" id="enrich-btn" style="margin-top:8px">Buscar verso e descrição agora</button>':"")+'</div>';
+      +'</div>';
   }
   var descHtml=a.desc
     ?'<div class="desc"><h3>Sobre o álbum</h3><p>'+esc(a.desc)+'</p>'
       +(a.descSource?'<p class="src">Fonte: '+esc(a.descSource)+(a.descUrl?' · <a href="'+esc(a.descUrl)+'" target="_blank" rel="noopener">ler mais</a>':"")+"</p>":"")+"</div>"
-    :'<div class="desc"><h3>Sobre o álbum</h3><p>A descrição deste álbum ainda não foi encontrada.'+(isAdmin?' Use “Buscar verso e descrição” ou escreva a sua abaixo.':"")+'</p></div>';
+    :'<div class="desc"><h3>Sobre o álbum</h3><p>A descrição deste álbum ainda não foi encontrada.'+'</p></div>';
   var tracksHtml=a.tracks.length
     ?'<h3 style="margin:22px 0 0">Faixas — prévia de 30 segundos</h3><ol class="tracks">'
       +a.tracks.map(function(t,i){
@@ -1007,22 +628,7 @@ function renderDetail(){
     +(a.appleUrl?'<a class="btn ghost" href="'+esc(a.appleUrl)+'" target="_blank" rel="noopener">Ver na Apple Music</a>':"")
     +"</div>"
     +descHtml
-    +tracksHtml
-    +(isAdmin?'<div class="owner-box"><h3>Para a dona da loja</h3>'
-    +"<p>Defina o valor do vinil, o estoque, ajuste a descrição ou retire o disco do catálogo.</p>"
-    +'<form class="inline-form" id="price-form"><div class="field"><label for="store-price">Valor do vinil (R$)</label>'
-    +'<input id="store-price" inputmode="decimal" placeholder="Ex.: 189,90" value="'+(a.storePrice!=null?(a.storePrice/100).toFixed(2).replace(".",","):"")+'"></div>'
-    +'<button class="btn small primary" type="submit">Salvar valor</button>'
-    +(a.storePrice!=null?'<button class="btn small" type="button" id="clear-price">Voltar à referência</button>':"")
-    +"</form>"
-    +'<form class="inline-form" id="stock-form" style="margin-top:14px"><div class="field"><label for="stock-qty">Estoque (cópias)</label>'
-    +'<input id="stock-qty" inputmode="numeric" value="'+stockOf(a)+'"></div>'
-    +'<button class="btn small primary" type="submit">Salvar estoque</button></form>'
-    +'<form id="desc-form" style="margin-top:14px"><div class="field"><label for="desc-edit">Descrição do álbum</label>'
-    +'<textarea id="desc-edit">'+esc(a.desc||"")+"</textarea></div>"
-    +'<div class="inline-form" style="margin-top:10px"><button class="btn small" type="submit">Salvar descrição</button>'
-    +'<button class="btn small ghost" type="button" id="remove-album" style="color:var(--bad)">Excluir disco do catálogo</button></div></form>'
-    +"</div>":"")+"</div>";
+    +tracksHtml+"</div>";
 
   $("#detail").querySelectorAll("[data-side]").forEach(function(b){
     b.addEventListener("click",function(){coverSide=b.dataset.side;renderDetail()});
@@ -1031,21 +637,6 @@ function renderDetail(){
   $("#detail").querySelectorAll("[data-play]").forEach(function(b){
     b.addEventListener("click",function(){playQueue(a,Number(b.dataset.play),true)});
   });
-  var eb=$("#enrich-btn");if(eb)eb.addEventListener("click",function(){enrich(a,eb)});
-  var pf=$("#price-form");if(pf)pf.addEventListener("submit",function(e){
-    e.preventDefault();
-    var v=parsePrice($("#store-price").value);
-    if(v==null){toast("Digite um valor válido, ex.: 189,90");return}
-    a.storePrice=v;persistState();renderDetail();renderGrid();toast("Valor do vinil atualizado: "+money(v));
-  });
-  var cp=$("#clear-price");if(cp)cp.addEventListener("click",function(){a.storePrice=null;persistState();renderDetail();renderGrid()});
-  var sf=$("#stock-form");if(sf)sf.addEventListener("submit",function(e){e.preventDefault();var n=Number($("#stock-qty").value);if(!isFinite(n)||n<0||Math.floor(n)!==n){toast("Estoque deve ser um número inteiro, 0 ou mais");return}a.stock=n;if(cart[a.id]>n){if(n<=0)delete cart[a.id];else cart[a.id]=n;updateCartCount()}persistState();renderDetail();renderGrid();toast("Estoque atualizado: "+stockLabel(a));});
-  var df=$("#desc-form");if(df)df.addEventListener("submit",function(e){
-    e.preventDefault();a.desc=$("#desc-edit").value.trim()||null;
-    if(a.desc&&!a.descSource)a.descSource="Loja da Prix";
-    persistState();renderDetail();toast("Descrição salva");
-  });
-  var ra=$("#remove-album");if(ra)ra.addEventListener("click",function(){deleteAlbum(a.id)});
   markPlayingRow();
 }
 function parsePrice(s){
@@ -1374,309 +965,6 @@ function renderCart(){
       });
     }else finishOrder();
   });
-}
-
-/* ---------- configurações de pagamento/envio ---------- */
-function settingsStatusText(){
-  var methods=paymentMethods();
-  var whatsapp=normalizeWhatsApp(storeSettings.whatsapp);
-  return "Configuração atual neste navegador:\n"
-    +"• WhatsApp: "+(whatsapp?"configurado":"não configurado")+"\n"
-    +"• Frete: "+(storeSettings.freightScCents!=null||storeSettings.freightNearCents!=null||storeSettings.freightFarCents!=null?"calculado pelo CEP":(storeSettings.freightCents==null?"a combinar":money(storeSettings.freightCents)))+"\n"
-    +"• Pagamento: "+(methods.length?methods.map(function(m){return m.label}).join(", "):"nenhum link/Pix configurado");
-}
-function renderSettingsForm(){
-  if(!$("#settings-form"))return;
-  $("#set-whatsapp").value=storeSettings.whatsapp||"";
-  $("#set-freight").value=storeSettings.freightCents==null?"":(storeSettings.freightCents/100).toFixed(2).replace(".",",");
-  $("#set-pagseguro").value=storeSettings.pagseguro||"";
-  $("#set-picpay").value=storeSettings.picpay||"";
-  $("#set-mercadopago").value=storeSettings.mercadopago||"";
-  $("#set-pix").value=storeSettings.pix||"";
-  $("#set-origin-cep").value=storeSettings.originCep||"";
-  $("#set-freight-sc").value=storeSettings.freightScCents==null?"":(storeSettings.freightScCents/100).toFixed(2).replace(".",",");
-  $("#set-freight-near").value=storeSettings.freightNearCents==null?"":(storeSettings.freightNearCents/100).toFixed(2).replace(".",",");
-  $("#set-freight-far").value=storeSettings.freightFarCents==null?"":(storeSettings.freightFarCents/100).toFixed(2).replace(".",",");
-  $("#set-freight-extra").value=storeSettings.freightExtraCents==null?"":(storeSettings.freightExtraCents/100).toFixed(2).replace(".",",");
-  $("#set-freight-days").value=storeSettings.freightDays||"";
-  $("#settings-status").textContent=settingsStatusText();
-  $("#settings-error").classList.remove("on");
-  $("#settings-error").innerHTML="";
-}
-$("#settings-form").addEventListener("submit",function(e){
-  e.preventDefault();
-  if(!isAdmin)return;
-  var next={
-    whatsapp:$("#set-whatsapp").value.trim(),
-    freightCents:parseMoneyAllowZero($("#set-freight").value),
-    pagseguro:$("#set-pagseguro").value.trim(),
-    picpay:$("#set-picpay").value.trim(),
-    mercadopago:$("#set-mercadopago").value.trim(),
-    pix:$("#set-pix").value.trim(),
-    originCep:$("#set-origin-cep").value.trim(),
-    freightScCents:parseMoneyAllowZero($("#set-freight-sc").value),
-    freightNearCents:parseMoneyAllowZero($("#set-freight-near").value),
-    freightFarCents:parseMoneyAllowZero($("#set-freight-far").value),
-    freightExtraCents:parseMoneyAllowZero($("#set-freight-extra").value),
-    freightDays:$("#set-freight-days").value.trim()
-  };
-  var errors=[];
-  if(next.whatsapp&&!normalizeWhatsApp(next.whatsapp))errors.push("WhatsApp inválido: informe DDD + número.");
-  if(next.freightCents===undefined)errors.push("Frete inválido: use um valor como 29,90 ou deixe vazio.");
-  [["SC",next.freightScCents],["Sul/Sudeste/Centro-Oeste",next.freightNearCents],["Norte/Nordeste",next.freightFarCents],["adicional por disco",next.freightExtraCents]].forEach(function(item){
-    if(item[1]===undefined)errors.push("Frete "+item[0]+" inválido: use um valor como 29,90 ou deixe vazio.");
-  });
-  if(next.originCep&&digitsOnly(next.originCep).length!==8)errors.push("CEP de origem inválido: informe 8 dígitos.");
-  [["PagSeguro",next.pagseguro],["PicPay",next.picpay],["Mercado Pago",next.mercadopago]].forEach(function(item){
-    if(item[1]&&!validHttpUrl(item[1]))errors.push("Link do "+item[0]+" inválido: cole o endereço completo começando com https://.");
-  });
-  var box=$("#settings-error");
-  if(errors.length){
-    box.innerHTML="<strong>Confira a configuração:</strong><br>"+errors.map(esc).join("<br>");
-    box.classList.add("on");return;
-  }
-  storeSettings=next;
-  var saved=persistStoreSettings();
-  persistState();
-  if(dbConfigured()&&!adminToken)loadRemoteState().catch(function(){});
-  renderSettingsForm();
-  toast(dbConfigured()&&adminToken?"Configuração salva e sincronizada com o banco":(saved?"Pagamentos e envio salvos neste navegador":"Configuração vale nesta sessão; o navegador não permitiu salvar"));
-});
-$("#settings-copy").addEventListener("click",function(){
-  if(!isAdmin)return;
-  var text="Configuração Loja da Prix para publicar\n"+JSON.stringify(storeSettings,null,2);
-  copyText(text).then(function(){toast("Configuração copiada para publicar")})
-    .catch(function(){toast("Não consegui copiar a configuração")});
-});
-$("#settings-clear").addEventListener("click",function(){
-  if(!isAdmin)return;
-  if(!confirm("Apagar links de pagamento, Pix, WhatsApp e frete salvos neste navegador?"))return;
-  storeSettings={whatsapp:"",freightCents:null,pagseguro:"",picpay:"",mercadopago:"",pix:"",originCep:"",freightScCents:null,freightNearCents:null,freightFarCents:null,freightExtraCents:null,freightDays:""};
-  try{localStorage.removeItem(SETTINGS_KEY)}catch(e){}
-  renderSettingsForm();toast("Configuração local apagada");
-});
-
-/* ---------- fontes externas: capa verso + descrição ---------- */
-function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
-function cleanTitle(t){return String(t||"").replace(/\s*\((remaster|deluxe|bonus|expanded|anniversary)[^)]*\)/gi,"").trim()}
-
-function fetchBackCover(artist,title){
-  var q='releasegroup:"'+cleanTitle(title)+'" AND artist:"'+artist.split("&")[0].trim()+'"';
-  return fetch("https://musicbrainz.org/ws/2/release-group/?query="+encodeURIComponent(q)+"&fmt=json&limit=5")
-    .then(function(r){return r.json()})
-    .then(function(data){
-      var groups=(data["release-groups"]||[]).filter(function(g){
-        return norm(g.title)===norm(cleanTitle(title))||norm(cleanTitle(title)).indexOf(norm(g.title))>=0;
-      });
-      if(!groups.length)groups=(data["release-groups"]||[]).slice(0,1);
-      if(!groups.length)return null;
-      return fetch("https://musicbrainz.org/ws/2/release/?release-group="+groups[0].id+"&fmt=json&limit=25")
-        .then(function(r){return r.json()})
-        .then(function(rel){
-          var releases=(rel.releases||[]).slice(0,14);
-          var chain=Promise.resolve(null);
-          releases.forEach(function(release){
-            chain=chain.then(function(found){
-              if(found)return found;
-              return fetch("https://coverartarchive.org/release/"+release.id)
-                .then(function(r){return r.ok?r.json():null})
-                .then(function(art){
-                  if(!art||!art.images)return null;
-                  var back=art.images.filter(function(im){return (im.types||[]).indexOf("Back")>=0})[0];
-                  if(!back)return null;
-                  return (back.thumbnails&&(back.thumbnails["500"]||back.thumbnails.small))||back.image;
-                }).catch(function(){return null});
-            });
-          });
-          return chain;
-        });
-    }).catch(function(){return null});
-}
-function wikiSummary(lang,title){
-  return fetch("https://"+lang+".wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(title))
-    .then(function(r){return r.ok?r.json():null}).catch(function(){return null});
-}
-function fetchDescription(artist,title){
-  var clean=cleanTitle(title);
-  var surname=norm(artist.split("&")[0].trim().split(" ").slice(-1)[0]);
-  function accept(page){
-    if(!page||!page.extract)return null;
-    var text=norm(page.extract);
-    var mentionsArtist=surname.length>2&&text.indexOf(surname)>=0;
-    var aboutAlbum=/album|disco|gravacao|studio album/.test(text)||norm(page.title).indexOf(norm(clean))>=0;
-    if(mentionsArtist&&aboutAlbum){
-      return{desc:page.extract,source:"Wikipédia ("+(page.lang||"pt")+")",
-        url:(page.content_urls&&page.content_urls.desktop&&page.content_urls.desktop.page)||null};
-    }
-    return null;
-  }
-  var tries=[
-    ["pt",clean+" (álbum)"],["pt",clean],["en",clean+" (album)"],["en",clean]
-  ];
-  var chain=Promise.resolve(null);
-  tries.forEach(function(t){
-    chain=chain.then(function(found){
-      if(found)return found;
-      return wikiSummary(t[0],t[1]).then(function(p){if(p)p.lang=t[0];return accept(p)});
-    });
-  });
-  return chain.catch(function(){return null});
-}
-function enrich(album,btn){
-  if(!isAdmin)return;
-  if(btn){btn.disabled=true;btn.textContent="Buscando capa do verso e descrição…"}
-  return Promise.all([
-    album.back?Promise.resolve(album.back):fetchBackCover(album.artist,album.title),
-    album.desc?Promise.resolve(null):fetchDescription(album.artist,album.title)
-  ]).then(function(res){
-    var got=[];
-    if(res[0]&&!album.back){album.back=res[0];got.push("capa do verso")}
-    if(res[1]){album.desc=res[1].desc;album.descSource=res[1].source;album.descUrl=res[1].url;got.push("descrição")}
-    persistState();if(currentDetailId===album.id)renderDetail();
-    toast(got.length?"Baixado: "+got.join(" e "):"Não encontrei verso/descrição deste álbum nas fontes");
-    return got;
-  });
-}
-
-/* ---------- adicionar álbum ---------- */
-var searchResults=[];
-$("#add-search-form").addEventListener("submit",function(e){
-  e.preventDefault();
-  if(!isAdmin)return;
-  var term=$("#add-term").value.trim();
-  if(!term){toast("Digite artista e álbum");return}
-  var btn=$("#add-search-btn");btn.disabled=true;btn.textContent="Buscando…";
-  $("#add-log").textContent="";
-  fetch("https://itunes.apple.com/search?term="+encodeURIComponent(term)+"&entity=album&country=BR&limit=12")
-    .then(function(r){return r.json()})
-    .then(function(data){
-      searchResults=data.results||[];
-      if(!searchResults.length){
-        $("#add-results").innerHTML='<p style="color:var(--muted)">Nenhum álbum encontrado na Apple Music BR. Tente o cadastro manual ao lado.</p>';
-        return;
-      }
-      $("#add-results").innerHTML=searchResults.map(function(r,i){
-        var art=(r.artworkUrl100||"").replace("100x100","200x200");
-        var already=byId(String(r.collectionId));
-        return '<div class="result"><img src="'+esc(art)+'" alt="">'
-          +'<div class="grow"><strong>'+esc(r.collectionName)+'</strong><span>'+esc(r.artistName)+" · "+esc((r.releaseDate||"").slice(0,4))+" · "+esc(r.primaryGenreName||"")
-          +(r.collectionPrice!=null?" · referência "+money(Math.round(r.collectionPrice*100)):"")+"</span></div>"
-          +(already?'<span class="status-ok">Já está no catálogo</span>'
-            :'<div class="field"><label for="price-'+i+'">Valor do vinil (R$)</label><input id="price-'+i+'" inputmode="decimal" placeholder="149,90" style="width:120px"></div>'
-              +'<div class="field"><label for="stock-'+i+'">Estoque</label><input id="stock-'+i+'" inputmode="numeric" value="1" style="width:80px"></div>'
-              +'<button class="btn small primary" data-add-result="'+i+'">Adicionar</button>')
-          +"</div>";
-      }).join("");
-      $("#add-results").querySelectorAll("[data-add-result]").forEach(function(b){
-        b.addEventListener("click",function(){addFromApple(Number(b.dataset.addResult),b)});
-      });
-    })
-    .catch(function(){toast("Sem conexão com a Apple Music agora")})
-    .then(function(){btn.disabled=false;btn.textContent="Buscar"});
-});
-function logAdd(line){
-  var el=$("#add-log");el.textContent=(el.textContent?el.textContent+"\n":"")+line;
-}
-function addFromApple(i,btn){
-  if(!isAdmin)return;
-  var r=searchResults[i];
-  var price=parsePrice(($("#price-"+i)||{}).value);
-  btn.disabled=true;btn.textContent="Adicionando…";
-  $("#add-log").textContent="";
-  logAdd("Baixando faixas e prévias de “"+r.collectionName+"”…");
-  fetch("https://itunes.apple.com/lookup?id="+r.collectionId+"&entity=song&country=BR&limit=200")
-    .then(function(res){return res.json()})
-    .then(function(data){
-      var tracks=(data.results||[]).filter(function(x){return x.wrapperType==="track"})
-        .sort(function(a,b){return (a.discNumber-b.discNumber)||(a.trackNumber-b.trackNumber)})
-        .map(function(t){return{n:t.trackNumber,disc:t.discNumber||1,title:t.trackName,dur:t.trackTimeMillis,preview:t.previewUrl||null}});
-      var album={
-        id:String(r.collectionId),collectionId:r.collectionId,title:r.collectionName,artist:r.artistName,
-        genre:r.primaryGenreName||"",year:Number((r.releaseDate||"").slice(0,4))||null,
-        refPrice:r.collectionPrice!=null?Math.round(r.collectionPrice*100):null,storePrice:price,stock:Math.max(0,Math.floor(Number(($("#stock-"+i)||{}).value)||0)),
-        front:(r.artworkUrl100||"").replace("100x100","600x600")||null,back:null,
-        desc:null,descSource:null,descUrl:null,appleUrl:r.collectionViewUrl||null,origin:"loja",tracks:tracks
-      };
-      logAdd("✓ Capa da frente e "+tracks.length+" faixas ("+tracks.filter(function(t){return t.preview}).length+" com prévia de 30s)");
-      logAdd("Buscando capa do verso (Cover Art Archive) e descrição (Wikipédia)…");
-      return Promise.all([fetchBackCover(album.artist,album.title),fetchDescription(album.artist,album.title)])
-        .then(function(res){
-          album.back=res[0];
-          if(res[1]){album.desc=res[1].desc;album.descSource=res[1].source;album.descUrl=res[1].url}
-          logAdd(album.back?"✓ Capa do verso baixada":"• Verso não encontrado nas fontes — dá para buscar de novo na página do disco");
-          logAdd(album.desc?"✓ Descrição baixada ("+album.descSource+")":"• Descrição não encontrada — escreva a sua na página do disco");
-          albums.push(normalizeAlbum(album));persistState();renderChips();renderGrid();
-          logAdd("✓ “"+album.title+"” entrou no catálogo por "+money(priceOf(album))+" ("+priceNote(album)+")");
-          toast("Álbum adicionado ao catálogo");
-          openDetail(album.id);
-        });
-    })
-    .catch(function(){logAdd("Não consegui baixar este álbum agora. Tente de novo.");btn.disabled=false;btn.textContent="Adicionar"});
-}
-$("#manual-form").addEventListener("submit",function(e){
-  e.preventDefault();
-  if(!isAdmin)return;
-  var artist=$("#m-artist").value.trim(),title=$("#m-title").value.trim();
-  var price=parsePrice($("#m-price").value);
-  if(!artist||!title||price==null){toast("Preencha artista, álbum e um valor válido");return}
-  var btn=$("#manual-btn");btn.disabled=true;btn.textContent="Buscando capa e descrição…";
-  var album={id:"manual-"+Date.now(),collectionId:null,title:title,artist:artist,
-    genre:$("#m-genre").value.trim()||"Vinil",year:Number($("#m-year").value)||null,
-    refPrice:null,storePrice:price,stock:Math.max(0,Math.floor(Number($("#m-stock").value)||0)),front:null,back:null,
-    desc:$("#m-desc").value.trim()||null,descSource:$("#m-desc").value.trim()?"Loja da Prix":null,
-    descUrl:null,appleUrl:null,origin:"loja",tracks:[]};
-  /* frente/verso pelo Cover Art Archive via MusicBrainz */
-  var q='releasegroup:"'+cleanTitle(title)+'" AND artist:"'+artist.split("&")[0].trim()+'"';
-  fetch("https://musicbrainz.org/ws/2/release-group/?query="+encodeURIComponent(q)+"&fmt=json&limit=3")
-    .then(function(r){return r.json()})
-    .then(function(data){
-      var g=(data["release-groups"]||[])[0];
-      if(!g)return null;
-      return fetch("https://coverartarchive.org/release-group/"+g.id)
-        .then(function(r){return r.ok?r.json():null})
-        .then(function(art){
-          if(!art||!art.images)return null;
-          var front=art.images.filter(function(im){return im.front})[0]||art.images[0];
-          var back=art.images.filter(function(im){return (im.types||[]).indexOf("Back")>=0})[0];
-          if(front)album.front=(front.thumbnails&&(front.thumbnails["500"]||front.thumbnails.small))||front.image;
-          if(back)album.back=(back.thumbnails&&(back.thumbnails["500"]||back.thumbnails.small))||back.image;
-          return true;
-        }).catch(function(){return null});
-    }).catch(function(){return null})
-    .then(function(){
-      return album.desc?null:fetchDescription(artist,title);
-    })
-    .then(function(d){
-      if(d){album.desc=d.desc;album.descSource=d.source;album.descUrl=d.url}
-      albums.push(normalizeAlbum(album));persistState();renderChips();renderGrid();
-      btn.disabled=false;btn.textContent="Adicionar ao catálogo";
-      toast("“"+title+"” entrou no catálogo"+(album.front?" com capa":" (sem capa nas fontes)"));
-      openDetail(album.id);
-    });
-});
-
-/* exportar / importar catálogo */
-$("#export-btn").addEventListener("click",function(){
-  if(!isAdmin)return;
-  downloadBlob(new Blob([JSON.stringify(albums,null,2)],{type:"application/json"}),"catalogo-loja-da-prix.json");
-  toast("Catálogo baixado");
-});
-$("#import-file").addEventListener("change",function(){
-  if(!isAdmin){this.value="";return}
-  var file=this.files[0];if(!file)return;
-  file.text().then(function(text){
-    var data=JSON.parse(text);
-    if(!Array.isArray(data)||!data.length||!data[0].title)throw new Error("formato");
-    albums=normalizeCatalog(data);cart={};updateCartCount();genreFilter="Todos";persistState();renderChips();renderGrid();
-    toast("Catálogo importado: "+albums.length+" discos");
-  }).catch(function(){toast("Esse arquivo não é um catálogo válido")});
-  this.value="";
-});
-function downloadBlob(blob,name){
-  var a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);a.download=name;
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
 }
 
 renderChips();
