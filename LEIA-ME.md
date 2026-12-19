@@ -32,8 +32,18 @@ no computador.
 - **Excluir disco**: botão de lixeira no canto de cada disco da grade e botão
   **“Excluir disco do catálogo”** na página do disco (área da dona da loja),
   sempre com confirmação antes de apagar. O disco sai da vitrine e do pedido.
-- **Carrinho**: quantidades, total e fechamento de pedido com código de
-  confirmação, salvo no aparelho de quem visita.
+- **Comprar/carrinho**: botão **Comprar** no card e **Comprar agora** na página
+  do disco abrem o carrinho. O fechamento pede nome completo, CPF, e-mail,
+  telefone/WhatsApp e endereço completo para envio, com validação, resumo de
+  itens, subtotal, frete e total, além de código de confirmação.
+- **Pagamento**: no menu secreto de administradora (10 toques no nome da loja
+  + senha), a aba **Pagamentos e envio** permite cadastrar WhatsApp da loja,
+  frete fixo ou “a combinar” e links de PagSeguro, PicPay e Mercado Pago,
+  além de Pix copia e cola/chave Pix. Nenhum link vem preenchido. No
+  fechamento, o comprador escolhe a opção disponível, abre o pagamento ou
+  copia o Pix, e envia o resumo completo pelo WhatsApp ou copia o resumo.
+  Se nada estiver configurado, a página avisa e oferece combinar o pagamento
+  com a loja, sem botão morto.
 
 Fontes públicas usadas:
 
@@ -47,8 +57,13 @@ Fontes públicas usadas:
 
 - Não há servidor nem conta: álbum adicionado e carrinho valem **na sessão
   de quem abre**, com **exportar/importar catálogo** para guardar e levar o
-  catálogo de um aparelho para outro. Pedidos não chegam automaticamente para
-  ninguém — o código de confirmação serve para combinar por WhatsApp.
+  catálogo de um aparelho para outro.
+- A configuração de pagamentos, WhatsApp e frete salva no menu secreto fica
+  **no navegador da administradora**. Para valer para compradores em outros
+  aparelhos, ela deve usar **“Copiar configuração para publicar”** e enviar o
+  texto para quem publica a página; só então os links entram na versão pública
+  para todo mundo. Pedidos não chegam automaticamente: o comprador precisa
+  enviar o resumo pelo WhatsApp ou outro canal combinado.
 - Capas de verso e descrições dependem das fontes públicas: alguns álbuns não
   têm foto do verso ou texto na Wikipédia, e aí a loja avisa em vez de mostrar
   material de outro disco. Dá para tentar de novo ou editar manualmente.

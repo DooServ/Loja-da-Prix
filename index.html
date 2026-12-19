@@ -166,7 +166,7 @@ textarea{width:100%;min-height:96px;resize:vertical}
 /* cart drawer */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:60;display:none}
 .scrim.on{display:block}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,94vw);background:var(--bg2);border-left:1px solid var(--line);
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,96vw);background:var(--bg2);border-left:1px solid var(--line);
   z-index:61;display:none;flex-direction:column;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 .drawer.on{display:flex}
@@ -186,6 +186,36 @@ textarea{width:100%;min-height:96px;resize:vertical}
 .drawer .field input{width:100%}
 .order-ok{border:1px solid var(--mustard-dark);background:#241d0c;border-radius:12px;padding:16px;line-height:1.6}
 .order-ok .code{font-size:24px;font-weight:800;color:var(--mustard2);letter-spacing:.06em}
+
+/* checkout e configurações */
+.checkout-title{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:30px;letter-spacing:.04em;margin:24px 0 6px}
+.checkout-sub{color:var(--muted);line-height:1.55;margin:0 0 16px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid .field{margin:0!important}
+.form-grid .full{grid-column:1/-1}
+.form-grid select{width:100%}
+.summary-box{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:14px 16px;margin:16px 0}
+.summary-row{display:flex;justify-content:space-between;gap:16px;padding:5px 0;color:var(--muted)}
+.summary-row strong{color:var(--text);text-align:right}
+.summary-row.grand{border-top:1px solid var(--line);margin-top:8px;padding-top:12px;font-size:19px}
+.summary-row.grand strong{color:var(--mustard2)}
+.payment-options{display:grid;gap:10px;margin:12px 0}
+.payment-option{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:13px 14px;cursor:pointer}
+.payment-option:has(input:checked){border-color:var(--mustard);background:#241d0c}
+.payment-option input{margin-top:3px;accent-color:var(--mustard);width:19px;height:19px;flex:none}
+.payment-option strong{display:block}
+.payment-option span{color:var(--muted);font-size:14px;line-height:1.45}
+.notice{border:1px dashed var(--mustard-dark);background:#1d180b;border-radius:12px;padding:14px 16px;color:#e8dfc8;line-height:1.55;margin:14px 0}
+.form-error{display:none;border:1px solid var(--bad);background:rgba(224,122,95,.12);color:#ffd9cf;border-radius:12px;padding:13px 15px;line-height:1.55;margin:14px 0}
+.form-error.on{display:block}
+.field [aria-invalid="true"]{border-color:var(--bad)!important}
+.order-actions{display:grid;gap:10px;margin-top:14px}
+.order-actions .btn{width:100%}
+.pix-code{width:100%;min-height:82px;margin-top:10px}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.settings-grid .field{margin-bottom:14px}
+.settings-grid .field input,.settings-grid .field textarea{width:100%}
+@media (max-width:640px){.form-grid,.settings-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}}
 
 /* player */
 .player{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(17,17,16,.97);border-top:1px solid var(--mustard-dark);
@@ -252,13 +282,14 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--faint);f
     <nav aria-label="Navegação da loja">
       <button data-nav="home" class="active">Catálogo</button>
       <button data-nav="add" class="admin-only" hidden>Adicionar álbum</button>
+      <button data-nav="settings" class="admin-only" hidden>Pagamentos e envio</button>
       <button id="open-cart" class="cart-btn">Carrinho<span class="cart-count" id="cart-count">0</span></button>
     </nav>
   </div>
 </header>
 <div class="admin-bar" id="admin-bar" hidden>
   <div class="wrap admin-bar-in">
-    <span>Modo administradora ativo — adicionar, excluir e editar valores liberados.</span>
+    <span>Modo administradora ativo — catálogo, valores, pagamentos e envio liberados.</span>
     <button class="btn small" type="button" id="admin-exit">Sair do modo administradora</button>
   </div>
 </div>
@@ -358,6 +389,41 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--faint);f
   </div>
 
 
+  <!-- ===== PAGAMENTOS E ENVIO (ADMINISTRADORA) ===== -->
+  <div class="view" id="view-settings">
+    <section class="block">
+      <h2 class="title">Pagamentos <em>e envio</em></h2>
+      <p class="lead">Cole aqui os links de pagamento da conta da dona da loja e o WhatsApp que recebe os pedidos. Nenhum link vem preenchido de fábrica: o dinheiro só vai para a conta certa depois que estes campos forem configurados com os dados reais dela.</p>
+      <div class="notice"><strong>Importante:</strong> ao salvar, a configuração fica guardada <strong>neste navegador</strong> e já vale para testar a compra aqui. Para os compradores em outros celulares enxergarem os mesmos links, use <strong>“Copiar configuração para publicar”</strong> e envie o texto copiado para quem publica a página. Sem essa publicação, uma página estática não consegue compartilhar a configuração entre aparelhos.</div>
+      <form id="settings-form">
+        <div class="settings-grid">
+          <div class="panel">
+            <h3>Receber pedidos e frete</h3>
+            <div class="field"><label for="set-whatsapp">WhatsApp da loja (com DDD)</label><input id="set-whatsapp" inputmode="tel" autocomplete="tel" placeholder="Ex.: 47 99999-9999"></div>
+            <div class="field"><label for="set-freight">Frete fixo (R$) — deixe vazio para “a combinar”</label><input id="set-freight" inputmode="decimal" placeholder="Ex.: 29,90 · 0,00 para frete grátis"></div>
+            <p>O comprador preenche nome, CPF, contato e endereço completo no fechamento. O resumo completo pode ser enviado para este WhatsApp ou copiado.</p>
+          </div>
+          <div class="panel">
+            <h3>Links de pagamento</h3>
+            <div class="field"><label for="set-pagseguro">Link PagSeguro</label><input id="set-pagseguro" type="url" inputmode="url" placeholder="Cole o link de pagamento da sua conta"></div>
+            <div class="field"><label for="set-picpay">Link PicPay</label><input id="set-picpay" type="url" inputmode="url" placeholder="Cole o link de pagamento da sua conta"></div>
+            <div class="field"><label for="set-mercadopago">Link Mercado Pago</label><input id="set-mercadopago" type="url" inputmode="url" placeholder="Cole o link de pagamento da sua conta"></div>
+            <div class="field"><label for="set-pix">Pix copia e cola ou chave Pix</label><textarea id="set-pix" placeholder="Cole o código Pix copia e cola ou a chave Pix da loja"></textarea></div>
+            <p>Links genéricos de pagamento podem pedir que o comprador digite o valor. A loja mostra o total do pedido antes de direcionar para o pagamento.</p>
+          </div>
+        </div>
+        <div class="form-error" id="settings-error" role="alert"></div>
+        <div class="inline-form">
+          <button class="btn primary" type="submit">Salvar configuração</button>
+          <button class="btn" type="button" id="settings-copy">Copiar configuração para publicar</button>
+          <button class="btn ghost" type="button" id="settings-clear" style="color:var(--bad)">Apagar configuração deste navegador</button>
+        </div>
+        <div class="log" id="settings-status" aria-live="polite" style="margin-top:16px"></div>
+      </form>
+    </section>
+  </div>
+
+
   <footer>
     Loja da Prix · Discos de vinil com prévia de 30 segundos em cada faixa.<br>
     Valores marcados como “referência Apple Music BR” são o preço do álbum digital na Apple, para a dona da loja definir o valor do vinil em cada disco. Prévias e capas de álbuns adicionados vêm da Apple Music; versos, do Cover Art Archive; descrições, da Wikipédia — sempre com a fonte indicada.
@@ -417,6 +483,57 @@ var currentDetailId = null;
 var ADMIN_PASSWORD = "NaomiPrixJeff";
 var isAdmin = false;
 var coverSide = "front";
+/* Configuração pública da loja. Fica vazia até a dona informar os dados reais;
+   a administradora também pode salvar uma configuração local no navegador. */
+var STORE_SETTINGS={whatsapp:"",freightCents:null,pagseguro:"",picpay:"",mercadopago:"",pix:""};
+var SETTINGS_KEY="loja-da-prix-settings-v1";
+var storeSettings=loadStoreSettings();
+var checkoutDraft={};
+function loadStoreSettings(){
+  var out={};Object.keys(STORE_SETTINGS).forEach(function(k){out[k]=STORE_SETTINGS[k]});
+  try{
+    var raw=localStorage.getItem(SETTINGS_KEY);
+    if(raw){var saved=JSON.parse(raw);Object.keys(out).forEach(function(k){if(saved[k]!==undefined)out[k]=saved[k]})}
+  }catch(e){}
+  return out;
+}
+function persistStoreSettings(){
+  try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(storeSettings));return true}catch(e){return false}
+}
+function digitsOnly(v){return String(v||"").replace(/\D/g,"")}
+function normalizeWhatsApp(v){
+  var d=digitsOnly(v);
+  if(d.length===10||d.length===11)return "55"+d;
+  if((d.length===12||d.length===13)&&d.indexOf("55")===0)return d;
+  return "";
+}
+function validHttpUrl(v){
+  if(!v)return true;
+  try{var u=new URL(v);return u.protocol==="https:"||u.protocol==="http:"}catch(e){return false}
+}
+function paymentMethods(){
+  var methods=[];
+  if(storeSettings.pagseguro)methods.push({id:"pagseguro",label:"PagSeguro",detail:"Pagar pelo link PagSeguro da loja",url:storeSettings.pagseguro});
+  if(storeSettings.picpay)methods.push({id:"picpay",label:"PicPay",detail:"Pagar pelo link PicPay da loja",url:storeSettings.picpay});
+  if(storeSettings.mercadopago)methods.push({id:"mercadopago",label:"Mercado Pago",detail:"Pagar pelo link Mercado Pago da loja",url:storeSettings.mercadopago});
+  if(storeSettings.pix)methods.push({id:"pix",label:"Pix",detail:"Copiar o Pix da loja e pagar no banco",pix:storeSettings.pix});
+  return methods;
+}
+function parseMoneyAllowZero(v){
+  if(v==null||String(v).trim()==="")return null;
+  var n=Number(String(v).replace(/[R$\s]/g,"").replace(/\.(?=\\d{3})/g,"").replace(",","."));
+  if(!isFinite(n)||n<0)return undefined;
+  return Math.round(n*100);
+}
+function copyText(text){
+  if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(text);
+  return new Promise(function(resolve,reject){
+    var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");resolve()}catch(e){reject(e)}
+    ta.remove();
+  });
+}
 
 function $(s){return document.querySelector(s)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -429,8 +546,8 @@ function fmtDur(ms){if(!ms)return "";var s=Math.round(ms/1000);return Math.floor
 
 /* ---------- navegação ---------- */
 function show(view){
-  if(view==="add"&&!isAdmin)view="home";
-  ["home","detail","add"].forEach(function(v){
+  if((view==="add"||view==="settings")&&!isAdmin)view="home";
+  ["home","detail","add","settings"].forEach(function(v){
     $("#view-"+v).classList.toggle("on",v===view);
   });
   document.querySelectorAll("nav button[data-nav]").forEach(function(b){
@@ -452,7 +569,8 @@ function setAdmin(on){
   isAdmin=on;
   document.querySelectorAll(".admin-only").forEach(function(el){el.hidden=!on});
   $("#admin-bar").hidden=!on;
-  if(!on&&$("#view-add").classList.contains("on"))show("home");
+  if(!on&&($("#view-add").classList.contains("on")||$("#view-settings").classList.contains("on")))show("home");
+  if(on)renderSettingsForm();
   renderGrid();
   if(currentDetailId)renderDetail();
 }
@@ -547,7 +665,7 @@ function renderGrid(){
       +'<p class="meta">'+esc([a.year,a.genre,a.tracks.length?a.tracks.length+" faixas com prévia":""].filter(Boolean).join(" · "))+'</p>'
       +'<div class="price-row"><span class="price">'+money(priceOf(a))+'</span><span class="price-note">'+priceNote(a)+'</span></div>'
       +'<div class="actions"><button class="btn small" data-open="'+esc(a.id)+'">Ver disco</button>'
-      +'<button class="btn small primary" data-cart="'+esc(a.id)+'">Adicionar</button></div>'
+      +'<button class="btn small primary" data-buy="'+esc(a.id)+'">Comprar</button></div>'
       +"</div></article>";
   }).join("");
 }
@@ -566,6 +684,8 @@ document.addEventListener("click",function(e){
   if(del){deleteAlbum(del.dataset.delete);return}
   var open=e.target.closest("[data-open]");
   if(open){openDetail(open.dataset.open);return}
+  var buy=e.target.closest("[data-buy]");
+  if(buy){addToCart(buy.dataset.buy,true);return}
   var add=e.target.closest("[data-cart]");
   if(add){addToCart(add.dataset.cart)}
 });
@@ -609,6 +729,7 @@ function renderDetail(){
     +'<div class="price-row" style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap"><span class="price">'+money(priceOf(a))+'</span><span class="price-note">'+priceNote(a)+"</span></div>"
     +'<div class="detail-actions">'
     +(a.tracks.some(function(t){return t.preview})?'<button class="btn primary" id="play-all">▶ Ouvir todas as prévias</button>':"")
+    +'<button class="btn primary" data-buy="'+esc(a.id)+'">Comprar agora</button>'
     +'<button class="btn" data-cart="'+esc(a.id)+'">Adicionar ao pedido</button>'
     +(a.appleUrl?'<a class="btn ghost" href="'+esc(a.appleUrl)+'" target="_blank" rel="noopener">Ver na Apple Music</a>':"")
     +"</div>"
@@ -712,15 +833,61 @@ audio.addEventListener("timeupdate",function(){
 /* ---------- carrinho ---------- */
 function cartCount(){return Object.keys(cart).reduce(function(s,k){return s+cart[k]},0)}
 function updateCartCount(){$("#cart-count").textContent=cartCount()}
-function addToCart(id){
+function addToCart(id,openAfter){
   cart[id]=(cart[id]||0)+1;updateCartCount();
-  var a=byId(id);toast("“"+(a?a.title:"Disco")+"” entrou no pedido");
+  var a=byId(id);
+  if(openAfter){openCart()}
+  else toast("“"+(a?a.title:"Disco")+"” entrou no pedido");
 }
 function openCart(){renderCart();$("#scrim").classList.add("on");$("#drawer").classList.add("on")}
 function closeCart(){$("#scrim").classList.remove("on");$("#drawer").classList.remove("on")}
 $("#open-cart").addEventListener("click",openCart);
 $("#close-cart").addEventListener("click",closeCart);
 $("#scrim").addEventListener("click",closeCart);
+function cartSubtotal(ids){
+  return ids.reduce(function(sum,id){var a=byId(id);return sum+(a?priceOf(a)*cart[id]:0)},0);
+}
+function orderTotals(ids){
+  var subtotal=cartSubtotal(ids);
+  var freight=storeSettings.freightCents;
+  return{subtotal:subtotal,freight:freight,total:subtotal+(freight||0)};
+}
+function validCPF(v){
+  var d=digitsOnly(v);
+  if(d.length!==11||/^(\d)\1{10}$/.test(d))return false;
+  function digit(upto){
+    var sum=0;
+    for(var i=0;i<upto;i++)sum+=Number(d[i])*(upto+1-i);
+    var rest=(sum*10)%11;
+    return rest===10?0:rest;
+  }
+  return digit(9)===Number(d[9])&&digit(10)===Number(d[10]);
+}
+function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v||"").trim())}
+function validPhone(v){
+  var d=digitsOnly(v);
+  return d.length===10||d.length===11||((d.length===12||d.length===13)&&d.indexOf("55")===0);
+}
+function formatCPF(v){
+  var d=digitsOnly(v).slice(0,11);
+  return d.replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2");
+}
+function formatCEP(v){
+  var d=digitsOnly(v).slice(0,8);
+  return d.length>5?d.slice(0,5)+"-"+d.slice(5):d;
+}
+function formatPhone(v){
+  var d=digitsOnly(v);
+  if(d.length>11&&d.indexOf("55")===0)d=d.slice(2);
+  d=d.slice(0,11);
+  if(d.length<=2)return d;
+  if(d.length<=6)return "("+d.slice(0,2)+") "+d.slice(2);
+  if(d.length<=10)return "("+d.slice(0,2)+") "+d.slice(2,6)+"-"+d.slice(6);
+  return "("+d.slice(0,2)+") "+d.slice(2,7)+"-"+d.slice(7);
+}
+function checkoutField(id,label,attrs,cls){
+  return '<div class="field '+(cls||"")+'"><label for="'+id+'">'+label+'</label><input id="'+id+'" '+(attrs||"")+' value="'+esc(checkoutDraft[id]||"")+'"></div>';
+}
 function renderCart(){
   var ids=Object.keys(cart).filter(function(id){return byId(id)});
   var body=$("#drawer-body");
@@ -730,20 +897,53 @@ function renderCart(){
     $("#cart-go-catalog").addEventListener("click",function(){closeCart();show("home")});
     return;
   }
-  var total=0;
+  var totals=orderTotals(ids);
   var items=ids.map(function(id){
-    var a=byId(id);total+=priceOf(a)*cart[id];
-    return '<div class="cart-item"><img src="'+esc(a.front||"data:image/jpeg;base64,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")+'" alt="">'
+    var a=byId(id);
+    return '<div class="cart-item">'+(a.front?'<img src="'+esc(a.front)+'" alt="">':"")
       +'<div class="grow"><strong>'+esc(a.title)+'</strong><span>'+esc(a.artist)+' · '+money(priceOf(a))+"</span></div>"
-      +'<div class="qty"><button data-qty="-1" data-id="'+esc(id)+'" aria-label="Diminuir">−</button><strong>'+cart[id]+'</strong>'
-      +'<button data-qty="1" data-id="'+esc(id)+'" aria-label="Aumentar">+</button></div></div>';
+      +'<div class="qty"><button type="button" data-qty="-1" data-id="'+esc(id)+'" aria-label="Diminuir">−</button><strong>'+cart[id]+'</strong>'
+      +'<button type="button" data-qty="1" data-id="'+esc(id)+'" aria-label="Aumentar">+</button></div></div>';
   }).join("");
+  var methods=paymentMethods();
+  var selectedPayment=checkoutDraft.payment||(methods.length?methods[0].id:"combinar");
+  if(selectedPayment!=="combinar"&&!methods.some(function(m){return m.id===selectedPayment}))selectedPayment=methods.length?methods[0].id:"combinar";
+  var paymentHtml=methods.map(function(m){
+    return '<label class="payment-option"><input type="radio" name="payment" value="'+m.id+'" '+(selectedPayment===m.id?"checked":"")+'><span><strong>'+esc(m.label)+'</strong><span>'+esc(m.detail)+'</span></span></label>';
+  }).join("")
+    +'<label class="payment-option"><input type="radio" name="payment" value="combinar" '+(selectedPayment==="combinar"?"checked":"")+'><span><strong>Combinar pagamento com a loja</strong><span>Enviar o pedido e combinar a forma de pagamento</span></span></label>';
+  var ufs=["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"];
   body.innerHTML=items
-    +'<div class="total-row"><span>Total</span><span>'+money(total)+"</span></div>"
-    +'<form id="order-form"><div class="field"><label for="o-name">Seu nome</label><input id="o-name" required autocomplete="name"></div>'
-    +'<div class="field"><label for="o-contact">WhatsApp ou e-mail</label><input id="o-contact" required autocomplete="email"></div>'
-    +'<button class="btn primary" type="submit" style="width:100%">Enviar pedido</button></form>'
-    +'<div id="order-result" style="margin-top:16px"></div>';
+    +'<div class="summary-box" aria-label="Resumo do pedido">'
+    +'<div class="summary-row"><span>Subtotal</span><strong>'+money(totals.subtotal)+'</strong></div>'
+    +'<div class="summary-row"><span>Frete</span><strong>'+(totals.freight==null?"A combinar":money(totals.freight))+'</strong></div>'
+    +'<div class="summary-row grand"><span>'+(totals.freight==null?"Total sem frete":"Total")+'</span><strong>'+money(totals.total)+'</strong></div></div>'
+    +'<h3 class="checkout-title">Dados para envio</h3>'
+    +'<p class="checkout-sub">Preencha os dados de quem vai receber. Eles entram no resumo do pedido para a loja preparar o envio.</p>'
+    +'<form id="order-form" novalidate><div class="form-grid">'
+    +checkoutField("o-name","Nome completo *",'autocomplete="name" required',"full")
+    +checkoutField("o-cpf","CPF *",'inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" required')
+    +checkoutField("o-phone","Telefone / WhatsApp *",'inputmode="tel" autocomplete="tel" placeholder="(47) 99999-9999" required')
+    +checkoutField("o-email","E-mail *",'type="email" autocomplete="email" placeholder="voce@email.com" required',"full")
+    +checkoutField("o-cep","CEP *",'inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" required')
+    +checkoutField("o-city","Cidade *",'autocomplete="address-level2" required')
+    +checkoutField("o-address","Endereço (rua/avenida) *",'autocomplete="street-address" required',"full")
+    +checkoutField("o-number","Número *",'autocomplete="off" required')
+    +checkoutField("o-complement","Complemento",'autocomplete="off" placeholder="Apto, bloco, referência"')
+    +checkoutField("o-neighborhood","Bairro *",'autocomplete="address-level3" required')
+    +'<div class="field"><label for="o-state">Estado (UF) *</label><select id="o-state" autocomplete="address-level1" required><option value="">Selecione</option>'
+    +ufs.map(function(uf){return '<option value="'+uf+'" '+(checkoutDraft["o-state"]===uf?"selected":"")+'>'+uf+'</option>'}).join("")+'</select></div>'
+    +'</div>'
+    +'<h3 class="checkout-title">Pagamento</h3>'
+    +(methods.length
+      ?'<p class="checkout-sub">Escolha como pagar. Ao confirmar, você recebe o botão para abrir o pagamento da loja ou copiar o Pix.</p>'
+      :'<div class="notice"><strong>Pagamento ainda não configurado nesta página.</strong><br>Você pode enviar o pedido e combinar o pagamento diretamente com a loja. Nenhum botão de pagamento fica morto: quando a dona cadastrar PagSeguro, PicPay, Mercado Pago ou Pix, as opções aparecem aqui.</div>')
+    +'<div class="payment-options">'+paymentHtml+'</div>'
+    +'<div class="form-error" id="checkout-error" role="alert"></div>'
+    +'<button class="btn primary" type="submit" style="width:100%">Confirmar pedido · '+money(totals.total)+(totals.freight==null?" + frete":"")+'</button>'
+    +'<p style="color:var(--faint);font-size:13px;line-height:1.55">Confira os dados antes de enviar. O pedido só é recebido pela loja quando você envia o resumo pelo WhatsApp ou por outro canal combinado.</p>'
+    +'</form><div id="order-result" style="margin-top:16px"></div>';
+
   body.querySelectorAll("[data-qty]").forEach(function(b){
     b.addEventListener("click",function(){
       cart[b.dataset.id]+=Number(b.dataset.qty);
@@ -751,21 +951,159 @@ function renderCart(){
       updateCartCount();renderCart();
     });
   });
-  $("#order-form").addEventListener("submit",function(e){
+  var form=$("#order-form");
+  form.addEventListener("input",function(e){
+    if(e.target.id==="o-cpf")e.target.value=formatCPF(e.target.value);
+    if(e.target.id==="o-cep")e.target.value=formatCEP(e.target.value);
+    if(e.target.id==="o-phone")e.target.value=formatPhone(e.target.value);
+    if(e.target.id)checkoutDraft[e.target.id]=e.target.value;
+    e.target.removeAttribute("aria-invalid");
+  });
+  form.addEventListener("change",function(e){
+    if(e.target.name==="payment")checkoutDraft.payment=e.target.value;
+    if(e.target.id)checkoutDraft[e.target.id]=e.target.value;
+  });
+  form.addEventListener("submit",function(e){
     e.preventDefault();
-    var code="LP-"+Math.random().toString(36).slice(2,7).toUpperCase();
-    var name=$("#o-name").value.trim(),contact=$("#o-contact").value.trim();
-    var lines=ids.map(function(id){var a=byId(id);return cart[id]+"× "+a.title+" — "+a.artist+" ("+money(priceOf(a)*cart[id])+")"});
-    var text="Pedido Loja da Prix "+code+"\n"+name+" · "+contact+"\n"+lines.join("\n")+"\nTotal: "+money(total);
-    $("#order-result").innerHTML='<div class="order-ok">Pedido registrado nesta sessão.<br><span class="code">'+code+"</span>"
-      +'<p style="margin:8px 0">Guarde o código e envie o resumo para a loja confirmar disponibilidade e entrega.</p>'
-      +'<button class="btn small" id="copy-order">Copiar resumo do pedido</button></div>';
-    $("#copy-order").addEventListener("click",function(){
-      if(navigator.clipboard)navigator.clipboard.writeText(text).then(function(){toast("Resumo copiado")});
+    var values={
+      name:$("#o-name").value.trim(),cpf:$("#o-cpf").value.trim(),phone:$("#o-phone").value.trim(),
+      email:$("#o-email").value.trim(),cep:$("#o-cep").value.trim(),address:$("#o-address").value.trim(),
+      number:$("#o-number").value.trim(),complement:$("#o-complement").value.trim(),
+      neighborhood:$("#o-neighborhood").value.trim(),city:$("#o-city").value.trim(),state:$("#o-state").value
+    };
+    var checks=[
+      ["o-name",values.name.split(/\s+/).filter(Boolean).length>=2,"Informe o nome completo."],
+      ["o-cpf",validCPF(values.cpf),"Informe um CPF válido."],
+      ["o-phone",validPhone(values.phone),"Informe um telefone/WhatsApp válido com DDD."],
+      ["o-email",validEmail(values.email),"Informe um e-mail válido."],
+      ["o-cep",digitsOnly(values.cep).length===8,"Informe um CEP com 8 dígitos."],
+      ["o-address",!!values.address,"Informe o endereço."],
+      ["o-number",!!values.number,"Informe o número."],
+      ["o-neighborhood",!!values.neighborhood,"Informe o bairro."],
+      ["o-city",!!values.city,"Informe a cidade."],
+      ["o-state",!!values.state,"Selecione o estado (UF)."]
+    ];
+    var errors=[];
+    checks.forEach(function(c){
+      var el=$("#"+c[0]);
+      if(c[1])el.removeAttribute("aria-invalid");
+      else{el.setAttribute("aria-invalid","true");errors.push(c[2])}
     });
+    var errorBox=$("#checkout-error");
+    if(errors.length){
+      errorBox.innerHTML="<strong>Confira o formulário:</strong><br>"+errors.map(esc).join("<br>");
+      errorBox.classList.add("on");
+      var first=form.querySelector('[aria-invalid="true"]');if(first)first.focus();
+      return;
+    }
+    errorBox.classList.remove("on");errorBox.innerHTML="";
+    var paymentId=(form.querySelector('input[name="payment"]:checked')||{}).value||"combinar";
+    var method=methods.filter(function(m){return m.id===paymentId})[0]||null;
+    var paymentLabel=method?method.label:"Combinar com a loja";
+    var code="LP-"+Math.random().toString(36).slice(2,7).toUpperCase();
+    var lines=ids.map(function(id){var a=byId(id);return cart[id]+"× "+a.title+" — "+a.artist+" ("+money(priceOf(a)*cart[id])+")"});
+    var addressLine=values.address+", "+values.number+(values.complement?" — "+values.complement:"");
+    var text=[
+      "Pedido Loja da Prix "+code,"",
+      "Itens:",lines.join("\n"),"",
+      "Subtotal: "+money(totals.subtotal),
+      "Frete: "+(totals.freight==null?"a combinar":money(totals.freight)),
+      (totals.freight==null?"Total sem frete: ":"Total: ")+money(totals.total),
+      "Pagamento: "+paymentLabel,"",
+      "Comprador:",values.name,"CPF: "+formatCPF(values.cpf),
+      "Telefone/WhatsApp: "+values.phone,"E-mail: "+values.email,"",
+      "Endereço de envio:",addressLine,values.neighborhood,
+      values.city+"/"+values.state,"CEP: "+formatCEP(values.cep)
+    ].join("\n");
+    var whatsapp=normalizeWhatsApp(storeSettings.whatsapp);
+    var actions="";
+    if(method&&method.url)actions+='<a class="btn primary" href="'+esc(method.url)+'" target="_blank" rel="noopener">Pagar agora no '+esc(method.label)+' · '+money(totals.total)+'</a>';
+    if(method&&method.pix)actions+='<textarea class="pix-code" id="pix-code" readonly>'+esc(method.pix)+'</textarea><button class="btn primary" type="button" id="copy-pix">Copiar Pix da loja</button>';
+    if(whatsapp)actions+='<a class="btn '+(method?"":"primary")+'" href="https://wa.me/'+whatsapp+'?text='+encodeURIComponent(text)+'" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a>';
+    else actions+='<div class="notice"><strong>WhatsApp da loja ainda não configurado.</strong><br>Copie o resumo abaixo e envie para a loja pelo canal combinado.</div>';
+    actions+='<button class="btn" type="button" id="copy-order">Copiar resumo do pedido</button>'
+      +'<button class="btn ghost" type="button" id="continue-shopping">Continuar vendo discos</button>';
+    $("#order-result").innerHTML='<div class="order-ok"><strong>Pedido gerado.</strong><br><span class="code">'+code+'</span>'
+      +'<p style="margin:8px 0">Total: <strong>'+money(totals.total)+'</strong>'+(totals.freight==null?" + frete a combinar":"")+' · Pagamento: <strong>'+esc(paymentLabel)+'</strong></p>'
+      +(method&&method.url?'<p style="margin:8px 0">No link de pagamento, confira se o valor é '+money(totals.total)+' antes de concluir.</p>':"")
+      +(method&&method.pix?'<p style="margin:8px 0">Copie o Pix, pague '+money(totals.total)+' e envie o comprovante junto com o pedido.</p>':"")
+      +(!method?'<p style="margin:8px 0">Combine o pagamento diretamente com a loja ao enviar o resumo.</p>':"")
+      +'<div class="order-actions">'+actions+'</div></div>';
+    var copyOrder=$("#copy-order");
+    if(copyOrder)copyOrder.addEventListener("click",function(){
+      copyText(text).then(function(){toast("Resumo do pedido copiado")}).catch(function(){toast("Não consegui copiar; selecione o resumo manualmente")});
+    });
+    var copyPix=$("#copy-pix");
+    if(copyPix)copyPix.addEventListener("click",function(){
+      copyText(method.pix).then(function(){toast("Pix copiado")}).catch(function(){var t=$("#pix-code");t.focus();t.select();toast("Pix selecionado para copiar")});
+    });
+    $("#continue-shopping").addEventListener("click",function(){closeCart();show("home")});
+    $("#order-result").scrollIntoView({behavior:"smooth",block:"start"});
     cart={};updateCartCount();
   });
 }
+
+/* ---------- configurações de pagamento/envio ---------- */
+function settingsStatusText(){
+  var methods=paymentMethods();
+  var whatsapp=normalizeWhatsApp(storeSettings.whatsapp);
+  return "Configuração atual neste navegador:\n"
+    +"• WhatsApp: "+(whatsapp?"configurado":"não configurado")+"\n"
+    +"• Frete: "+(storeSettings.freightCents==null?"a combinar":money(storeSettings.freightCents))+"\n"
+    +"• Pagamento: "+(methods.length?methods.map(function(m){return m.label}).join(", "):"nenhum link/Pix configurado");
+}
+function renderSettingsForm(){
+  if(!$("#settings-form"))return;
+  $("#set-whatsapp").value=storeSettings.whatsapp||"";
+  $("#set-freight").value=storeSettings.freightCents==null?"":(storeSettings.freightCents/100).toFixed(2).replace(".",",");
+  $("#set-pagseguro").value=storeSettings.pagseguro||"";
+  $("#set-picpay").value=storeSettings.picpay||"";
+  $("#set-mercadopago").value=storeSettings.mercadopago||"";
+  $("#set-pix").value=storeSettings.pix||"";
+  $("#settings-status").textContent=settingsStatusText();
+  $("#settings-error").classList.remove("on");
+  $("#settings-error").innerHTML="";
+}
+$("#settings-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(!isAdmin)return;
+  var next={
+    whatsapp:$("#set-whatsapp").value.trim(),
+    freightCents:parseMoneyAllowZero($("#set-freight").value),
+    pagseguro:$("#set-pagseguro").value.trim(),
+    picpay:$("#set-picpay").value.trim(),
+    mercadopago:$("#set-mercadopago").value.trim(),
+    pix:$("#set-pix").value.trim()
+  };
+  var errors=[];
+  if(next.whatsapp&&!normalizeWhatsApp(next.whatsapp))errors.push("WhatsApp inválido: informe DDD + número.");
+  if(next.freightCents===undefined)errors.push("Frete inválido: use um valor como 29,90 ou deixe vazio.");
+  [["PagSeguro",next.pagseguro],["PicPay",next.picpay],["Mercado Pago",next.mercadopago]].forEach(function(item){
+    if(item[1]&&!validHttpUrl(item[1]))errors.push("Link do "+item[0]+" inválido: cole o endereço completo começando com https://.");
+  });
+  var box=$("#settings-error");
+  if(errors.length){
+    box.innerHTML="<strong>Confira a configuração:</strong><br>"+errors.map(esc).join("<br>");
+    box.classList.add("on");return;
+  }
+  storeSettings=next;
+  var saved=persistStoreSettings();
+  renderSettingsForm();
+  toast(saved?"Pagamentos e envio salvos neste navegador":"Configuração vale nesta sessão; o navegador não permitiu salvar");
+});
+$("#settings-copy").addEventListener("click",function(){
+  if(!isAdmin)return;
+  var text="Configuração Loja da Prix para publicar\n"+JSON.stringify(storeSettings,null,2);
+  copyText(text).then(function(){toast("Configuração copiada para publicar")})
+    .catch(function(){toast("Não consegui copiar a configuração")});
+});
+$("#settings-clear").addEventListener("click",function(){
+  if(!isAdmin)return;
+  if(!confirm("Apagar links de pagamento, Pix, WhatsApp e frete salvos neste navegador?"))return;
+  storeSettings={whatsapp:"",freightCents:null,pagseguro:"",picpay:"",mercadopago:"",pix:""};
+  try{localStorage.removeItem(SETTINGS_KEY)}catch(e){}
+  renderSettingsForm();toast("Configuração local apagada");
+});
 
 /* ---------- fontes externas: capa verso + descrição ---------- */
 function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
