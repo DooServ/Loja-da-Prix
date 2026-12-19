@@ -18,6 +18,7 @@ no computador.
 | `index.html` | A loja em si (HTML/CSS/JS num arquivo só) |
 | `icons/icon.svg` | Ícone do disco de vinil preto com rótulo amarelo mostarda (favicon da página) |
 | `.nojekyll` | Arquivo vazio que faz o GitHub Pages servir a pasta do jeito que está |
+| `supabase.sql` | Instalação do banco de dados (catálogo, estoque e pedidos para todos) |
 
 ## Como a loja funciona
 
@@ -36,6 +37,16 @@ no computador.
   do disco abrem o carrinho. O fechamento pede nome completo, CPF, e-mail,
   telefone/WhatsApp e endereço completo para envio, com validação, resumo de
   itens, subtotal, frete e total, além de código de confirmação.
+- **Estoque**: cada disco tem quantidade em estoque (editável no modo
+  administradora). Ao fechar um pedido, o estoque baixa sozinho e o disco
+  aparece como **Esgotado** quando a última cópia vende.
+- **Pedidos**: no menu secreto, a aba **Pedidos** lista os pedidos fechados
+  com andamento **Novo → Pago → Enviado** (ou Cancelado).
+- **Frete pelo CEP**: em **Pagamentos e envio**, a tabela de frete
+  (SC / Sul, Sudeste e Centro-Oeste / Norte e Nordeste + adicional por disco
+  extra) faz a loja calcular pelo CEP do comprador, com preenchimento
+  automático de cidade/UF pelo ViaCEP. Sem tabela, vale o frete fixo de
+  reserva ou “a combinar”.
 - **Pagamento**: no menu secreto de administradora (10 toques no nome da loja
   + senha), a aba **Pagamentos e envio** permite cadastrar WhatsApp da loja,
   frete fixo ou “a combinar” e links de PagSeguro, PicPay e Mercado Pago,
@@ -53,17 +64,38 @@ Fontes públicas usadas:
 - **MusicBrainz + Cover Art Archive** — capa do verso.
 - **Wikipédia** — descrição do álbum.
 
+## Banco de dados (para valer para todos os visitantes)
+
+A página já vem pronta para ligar num banco gratuito do **Supabase**.
+Enquanto ele não for conectado, a loja funciona neste navegador:
+catálogo, estoque, configurações e pedidos ficam salvos no aparelho de
+quem usa, e a senha do menu secreto é conferida por resumo (hash), nunca
+guardada em texto puro no código.
+
+Para conectar (uma vez só, pela dona da conta):
+
+1. Criar conta/projeto gratuito em supabase.com.
+2. **SQL Editor → New query**, colar o conteúdo de `supabase.sql` e **Run**.
+3. **Authentication → Users → Add user**: e-mail da administradora e a
+   mesma senha do menu secreto.
+4. **Project Settings → API**: copiar **Project URL** e a chave
+   **anon/public** (nunca a `service_role`) e enviar, junto com o e-mail,
+   para quem publica a página — ou colar no painel **Banco de dados da
+   loja**, em Pagamentos e envio, e usar “Copiar dados do banco para
+   publicar”.
+5. Depois de publicado, a administradora entra uma vez no menu secreto
+   para publicar catálogo/estoque/configurações no banco. A partir daí,
+   mudanças valem para todos, pedidos chegam na aba Pedidos de qualquer
+   aparelho e a senha é conferida no servidor.
+
 ## Limitações honestas
 
-- Não há servidor nem conta: álbum adicionado e carrinho valem **na sessão
-  de quem abre**, com **exportar/importar catálogo** para guardar e levar o
-  catálogo de um aparelho para outro.
+- Sem o banco conectado, mudanças e pedidos valem **no navegador de quem
+  usa**; exportar/importar catálogo continua como cópia de segurança.
 - A configuração de pagamentos, WhatsApp e frete salva no menu secreto fica
-  **no navegador da administradora**. Para valer para compradores em outros
-  aparelhos, ela deve usar **“Copiar configuração para publicar”** e enviar o
-  texto para quem publica a página; só então os links entram na versão pública
-  para todo mundo. Pedidos não chegam automaticamente: o comprador precisa
-  enviar o resumo pelo WhatsApp ou outro canal combinado.
+  **no navegador da administradora** até o banco ser conectado (ou a
+  configuração ser publicada). Pedidos também podem ser enviados pelo
+  WhatsApp, como antes.
 - Capas de verso e descrições dependem das fontes públicas: alguns álbuns não
   têm foto do verso ou texto na Wikipédia, e aí a loja avisa em vez de mostrar
   material de outro disco. Dá para tentar de novo ou editar manualmente.
